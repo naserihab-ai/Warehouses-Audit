@@ -97,32 +97,14 @@
     .card { background: var(--card); border-radius: 18px; padding: 24px; box-shadow: var(--shadow-md); border: 1px solid var(--border); margin-bottom: 20px; }
     .card.critical-border { border: 2px solid var(--danger); background: #fffafa; }
 
-    /* Category Block Styling */
     .category-block {
-      border: 1.5px solid var(--primary-border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 22px;
-      background: #f8faff;
+      border: 1.5px solid var(--primary-border); border-radius: 16px; padding: 16px; margin-bottom: 22px; background: #f8faff;
     }
     .category-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 2px solid var(--primary-border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px solid var(--primary-border);
     }
-    .category-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .category-title { font-size: 1.08rem; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
 
     .kpi-card { background: var(--card); border-radius: 16px; padding: 18px 20px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 15px; }
     .kpi-icon { width: 48px; height: 48px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
@@ -189,7 +171,6 @@
 </head>
 <body>
 
-<!-- LOGIN OVERLAY -->
 <div id="loginOverlay">
   <div class="login-card">
     <div class="login-logo">🔐</div>
@@ -497,15 +478,23 @@
 <div class="toast" id="toast"></div>
 
 <script>
+// ================================================================
+// ⚠️ ضع رابط Google Apps Script الجديد هنا مكان النص التالي:
+// ================================================================
+const DEFAULT_SCRIPT_URL = "PUT_YOUR_NEW_SCRIPT_URL_HERE";
+
+// حسابات تسجيل الدخول
 const USERS_DB = {
   "nasser": { pass: "1234", nameAr: "ناصر إيهاب", nameEn: "Nasser Ehab", cloudKey: "nasser_account" },
   "manager": { pass: "1234", nameAr: "مدير التشغيل", nameEn: "Operations Manager", cloudKey: "manager_account" }
 };
 
-const DEFAULT_SCRIPT_URL = "https://script.google.com/a/macros/breadfast.com/s/AKfycbz6s78d9bOXiCWTzMvsGFy7mA_ZUtlY0pEmMoavujPZLooxJ4v8R-9QVLjg3zmtfm6IyA/exec";
-
 let currentUser = localStorage.getItem('wh_logged_user') || null;
-function getActiveScriptUrl() { return (localStorage.getItem('wh_gsheet_url') || '').trim() || DEFAULT_SCRIPT_URL; }
+function getActiveScriptUrl() {
+  const saved = (localStorage.getItem('wh_gsheet_url') || '').trim();
+  if (saved && saved.startsWith('http')) return saved;
+  return DEFAULT_SCRIPT_URL;
+}
 function getStorageKey(base) { return `${base}_${currentUser || 'guest'}`; }
 
 async function handleLogin() {
@@ -544,13 +533,10 @@ let branchBarInstance = null;
 let branchChartInstance = null;
 let staffChartInstance = null;
 
-// NEW: Categorized Branch Audit Framework (4 Categories, 100 Points Total)
+// هيكل التقييم المقسم بـ 4 Categories (100 نقطة)
 const branchCategories = [
   {
-    id: 'cat_papers',
-    icon: '📄',
-    ar: 'قسم الأوراق والسجلات',
-    en: 'Paperwork & Logs',
+    id: 'cat_papers', icon: '📄', ar: 'قسم الأوراق والسجلات', en: 'Paperwork & Logs',
     items: [
       { id: 'c_chiller', maxPts: 15, critical: true, ar: 'ورق التلاجات مكتمل ومحدث (درجات الحرارة)', en: 'Chiller / Freezer Temperature Logs' },
       { id: 'c_raw', maxPts: 10, critical: true, ar: 'ورق فحص منتجات المادة الخام', en: 'Raw Material Inspection Sheets' },
@@ -558,10 +544,7 @@ const branchCategories = [
     ]
   },
   {
-    id: 'cat_storage',
-    icon: '🛡️',
-    ar: 'قسم التخزين وسلامة الغذاء',
-    en: 'Storage & Food Safety',
+    id: 'cat_storage', icon: '🛡️', ar: 'قسم التخزين وسلامة الغذاء', en: 'Storage & Food Safety',
     items: [
       { id: 'c_fefo', maxPts: 10, critical: true, ar: 'ترتيب FEFO (الوارد أولاً يُصرف أولاً)', en: 'FEFO Arrangement & Expiry Rotation' },
       { id: 'c_shelf_clean', maxPts: 5, critical: false, ar: 'نظافة الشيلفات (الرفوف)', en: 'Shelf Cleanliness' },
@@ -571,10 +554,7 @@ const branchCategories = [
     ]
   },
   {
-    id: 'cat_system',
-    icon: '💻',
-    ar: 'قسم السيستم والاستلامات',
-    en: 'System & Receiving',
+    id: 'cat_system', icon: '💻', ar: 'قسم السيستم والاستلامات', en: 'System & Receiving',
     items: [
       { id: 'c_receiving', maxPts: 10, critical: false, ar: 'استلام الطلبيات بشكل صحيح على مدار الأسبوع', en: 'Accurate Weekly Order Receiving' },
       { id: 'c_purchase', maxPts: 5, critical: false, ar: 'تسجيل الـ Purchase (المشتريات) على السيستم', en: 'Purchase System Recording' },
@@ -584,17 +564,13 @@ const branchCategories = [
     ]
   },
   {
-    id: 'cat_clean',
-    icon: '✨',
-    ar: 'قسم النظافة والتنظيم',
-    en: 'Cleanliness & Organization',
+    id: 'cat_clean', icon: '✨', ar: 'قسم النظافة والتنظيم', en: 'Cleanliness & Organization',
     items: [
       { id: 'c_clean', maxPts: 5, critical: false, ar: 'النظافة العامة وترتيب المخزن', en: 'General Cleanliness & Organization' }
     ]
   }
 ];
 
-// Flat list derived from categories for calculations & Excel/History
 const branchCriteria = branchCategories.flatMap(cat =>
   cat.items.map(item => ({ ...item, catId: cat.id, catAr: cat.ar, catEn: cat.en }))
 );
@@ -615,8 +591,8 @@ const uiDictionary = {
     t_historyTitle: 'السجل التاريخي للتقييمات', t_fType: 'النوع', t_optAll: 'الكل', t_optBranch: 'تقييمات الفروع فقط', t_optStaff: 'تقييمات الموظفين فقط',
     t_fBranch: 'الفرع', t_fFrom: 'من تاريخ', t_fTo: 'إلى تاريخ', t_addEmpTitle: 'إضافة موظف جديد', t_empAr: 'الاسم بالعربي', t_empEn: 'الاسم بالإنجليزي',
     t_empBranch: 'الفرع', t_empRole: 'البوزيشن', t_btnAddEmp: 'إضافة للقائمة', t_syncTitle: 'المزامنة السحابية بين الأجهزة',
-    t_syncDesc: 'أي حفظ بيتم رفعه تلقائياً لحسابك في Google Sheets وتقدر تسحبه من أي جهاز:', t_lblScriptUrl: 'رابط Google Apps Script',
-    t_lblNotifyEmail: 'إيميلات إضافية للتقارير (اختياري)', t_btnSaveSync: 'حفظ الإعدادات', t_btnPushSync: 'رفع الداتا للشيت', t_btnPullSync: 'سحب الداتا من الشيت',
+    t_syncDesc: 'ضع رابط Web app الجديد المنتهي بـ /exec وإيميلك واضغط حفظ:', t_lblScriptUrl: 'رابط Google Apps Script',
+    t_lblNotifyEmail: 'إيميلات التقارير (افصل بفاصلة لو أكتر من إيميل)', t_btnSaveSync: 'حفظ الإعدادات', t_btnPushSync: 'رفع الداتا للشيت', t_btnPullSync: 'سحب الداتا من الشيت',
     t_manageTeamTitle: 'إدارة الموظفين الحاليين', t_mName: 'الاسم', t_mBranch: 'الفرع الحالي', t_mRole: 'البوزيشن', t_mAction: 'إجراءات',
     status_open: 'مفتوح', status_progress: 'قيد التنفيذ', status_closed: 'مغلق / تم الحل'
   },
@@ -635,8 +611,8 @@ const uiDictionary = {
     t_historyTitle: 'Complete Audit History', t_fType: 'Type', t_optAll: 'All', t_optBranch: 'Branch Audits', t_optStaff: 'Staff Evals',
     t_fBranch: 'Branch', t_fFrom: 'From', t_fTo: 'To', t_addEmpTitle: 'Add Employee', t_empAr: 'Arabic Name', t_empEn: 'English Name',
     t_empBranch: 'Branch', t_empRole: 'Position', t_btnAddEmp: 'Add', t_syncTitle: 'Cross-Device Cloud Sync',
-    t_syncDesc: 'All records auto-sync to your account in Google Sheets across Laptop & Mobile:', t_lblScriptUrl: 'Google Apps Script URL',
-    t_lblNotifyEmail: 'Additional Emails (optional)', t_btnSaveSync: 'Save Settings', t_btnPushSync: 'Push to Sheet', t_btnPullSync: 'Pull from Sheet',
+    t_syncDesc: 'Paste your new /exec Web App URL and email, then click Save:', t_lblScriptUrl: 'Google Apps Script URL',
+    t_lblNotifyEmail: 'Report Emails (comma separated)', t_btnSaveSync: 'Save Settings', t_btnPushSync: 'Push to Sheet', t_btnPullSync: 'Pull from Sheet',
     t_manageTeamTitle: 'Manage Team', t_mName: 'Name', t_mBranch: 'Branch', t_mRole: 'Position', t_mAction: 'Actions',
     status_open: 'Open', status_progress: 'In Progress', status_closed: 'Closed'
   }
@@ -732,7 +708,7 @@ function saveAllStorage() {
   localStorage.setItem(getStorageKey('wh_history'), JSON.stringify(historyData));
   localStorage.setItem(getStorageKey('wh_capa'), JSON.stringify(capaList));
 }
-function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 3600); }
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 4000); }
 function toggleLang() {
   lang = lang === 'ar' ? 'en' : 'ar';
   document.documentElement.lang = lang;
@@ -759,8 +735,7 @@ function calcCategoryScore(cat, ratingsObj) {
     earned += (val / 5) * c.maxPts;
     maxPossible += c.maxPts;
   });
-  const pct = maxPossible > 0 ? Math.round((earned / maxPossible) * 100) : 0;
-  return { earned: +earned.toFixed(1), maxPossible: +maxPossible.toFixed(1), pct };
+  return { earned: +earned.toFixed(1), maxPossible: +maxPossible.toFixed(1), pct: maxPossible > 0 ? Math.round((earned / maxPossible) * 100) : 0 };
 }
 
 function calcBranchScore(ratingsObj) {
@@ -772,8 +747,7 @@ function calcBranchScore(ratingsObj) {
     maxPossible += c.maxPts;
     if (c.critical && val === 1) criticalFailed = true;
   });
-  const pct = maxPossible > 0 ? Math.round((earned / maxPossible) * 100) : 0;
-  return { earned: +earned.toFixed(1), maxPossible: +maxPossible.toFixed(1), pct, criticalFailed };
+  return { earned: +earned.toFixed(1), maxPossible: +maxPossible.toFixed(1), pct: maxPossible > 0 ? Math.round((earned / maxPossible) * 100) : 0, criticalFailed };
 }
 
 function calcStaffScore(ratingsObj, dutiesCount) {
@@ -781,8 +755,7 @@ function calcStaffScore(ratingsObj, dutiesCount) {
   for (let i = 0; i < dutiesCount; i++) {
     const val = ratingsObj['d' + i];
     if (val === 'NA' || val === undefined) continue;
-    earned += val;
-    maxPossible += 5;
+    earned += val; maxPossible += 5;
   }
   return { earned, maxPossible, pct: maxPossible > 0 ? Math.round((earned / maxPossible) * 100) : 0 };
 }
@@ -790,8 +763,7 @@ function calcStaffScore(ratingsObj, dutiesCount) {
 function renderRatingButtons(type, key, currentVal) {
   let html = `<div class="rating-controls">`;
   for (let i = 1; i <= 5; i++) {
-    const active = (typeof currentVal === 'number' && currentVal >= i) ? 'active' : '';
-    html += `<button type="button" class="star-btn ${active}" onclick="setRating('${type}','${key}',${i})">★</button>`;
+    html += `<button type="button" class="star-btn ${(typeof currentVal === 'number' && currentVal >= i) ? 'active' : ''}" onclick="setRating('${type}','${key}',${i})">★</button>`;
   }
   html += `<button type="button" class="na-btn ${currentVal === 'NA' ? 'active' : ''}" onclick="setRating('${type}','${key}','NA')">N/A</button></div>`;
   return html;
@@ -803,85 +775,50 @@ function setRating(type, key, val) {
 }
 
 function renderBranchCriteria() {
-  const cont = document.getElementById('branchCriteriaContainer');
-  cont.innerHTML = branchCategories.map(cat => {
+  document.getElementById('branchCriteriaContainer').innerHTML = branchCategories.map(cat => {
     const catScore = calcCategoryScore(cat, branchRatings);
     const catBadgeColor = catScore.maxPossible === 0 ? 'badge-gray' : (catScore.pct >= 85 ? 'badge-green' : (catScore.pct >= 65 ? 'badge-yellow' : 'badge-red'));
     const itemsHtml = cat.items.map(c => {
       const val = branchRatings[c.id];
       const isCritFail = c.critical && val === 1;
-      const isRated = val !== undefined;
-      const hint = isRated ? rubrics[lang][val] : (lang === 'ar' ? 'اختر التقييم من 1 إلى 5 نجوم أو N/A' : 'Select 1-5 stars or N/A');
-      const ptsLabel = lang === 'ar' ? `${c.maxPts} نقطة` : `${c.maxPts} Pts`;
-      return `
-        <div class="criteria-row ${isCritFail ? 'crit-triggered' : (isRated ? 'rated-done' : '')}">
-          <div class="criteria-top">
-            <div class="criteria-title">
-              <span>${escapeHTML(c[lang])}</span>
-              <span class="badge badge-pts">${ptsLabel}</span>
-              ${c.critical ? `<span class="badge badge-red">CRITICAL</span>` : ''}
-            </div>
-            ${renderRatingButtons('branch', c.id, val)}
-          </div>
-          <div class="rubric-hint">${escapeHTML(hint)}</div>
-        </div>
-      `;
+      const hint = val !== undefined ? rubrics[lang][val] : (lang === 'ar' ? 'اختر التقييم من 1 إلى 5 نجوم أو N/A' : 'Select 1-5 stars or N/A');
+      return `<div class="criteria-row ${isCritFail ? 'crit-triggered' : (val !== undefined ? 'rated-done' : '')}"><div class="criteria-top"><div class="criteria-title"><span>${escapeHTML(c[lang])}</span><span class="badge badge-pts">${c.maxPts} ${lang === 'ar' ? 'نقطة' : 'Pts'}</span>${c.critical ? `<span class="badge badge-red">CRITICAL</span>` : ''}</div>${renderRatingButtons('branch', c.id, val)}</div><div class="rubric-hint">${escapeHTML(hint)}</div></div>`;
     }).join('');
-
-    return `
-      <div class="category-block">
-        <div class="category-header">
-          <div class="category-title"><span>${cat.icon}</span><span>${escapeHTML(cat[lang])}</span></div>
-          <div>
-            <span class="badge ${catBadgeColor}">${catScore.earned} / ${catScore.maxPossible} Pts (${catScore.maxPossible ? catScore.pct + '%' : '--'})</span>
-          </div>
-        </div>
-        ${itemsHtml}
-      </div>
-    `;
+    return `<div class="category-block"><div class="category-header"><div class="category-title"><span>${cat.icon}</span><span>${escapeHTML(cat[lang])}</span></div><div><span class="badge ${catBadgeColor}">${catScore.earned} / ${catScore.maxPossible} Pts (${catScore.maxPossible ? catScore.pct + '%' : '--'})</span></div></div>${itemsHtml}</div>`;
   }).join('');
 
   const res = calcBranchScore(branchRatings);
   const scoreEl = document.getElementById('branchLiveScore');
   const progBar = document.getElementById('branchProgressBar');
   const critEl = document.getElementById('criticalWarningText');
-
   scoreEl.textContent = `${lang === 'ar' ? 'النتيجة الإجمالية' : 'Total Score'}: ${res.earned} / ${res.maxPossible} (${res.pct}%)`;
   progBar.style.width = res.pct + '%';
-
   if (res.criticalFailed) {
-    scoreEl.style.color = 'var(--danger)';
-    progBar.style.backgroundColor = 'var(--danger)';
+    scoreEl.style.color = 'var(--danger)'; progBar.style.backgroundColor = 'var(--danger)';
     critEl.textContent = lang === 'ar' ? '⚠️ تنبيه حرج: يوجد بند سلامة غذاء بتقييم 1 نجمة!' : '⚠️ CRITICAL FAIL: Food safety item scored 1 star!';
   } else {
-    scoreEl.style.color = 'var(--primary)';
-    progBar.style.backgroundColor = 'var(--primary)';
-    critEl.textContent = '';
+    scoreEl.style.color = 'var(--primary)'; progBar.style.backgroundColor = 'var(--primary)'; critEl.textContent = '';
   }
 }
 
 function renderStaffRoleCriteria(keep = false) {
-  const staffId = document.getElementById('staffSelect').value;
-  const person = staffList.find(s => s.id === staffId);
+  const person = staffList.find(s => s.id === document.getElementById('staffSelect').value);
   if (!person) return;
   if (!keep) staffRatings = {};
   const roleObj = roles[person.role];
   const duties = roleObj.jd[lang];
-
   document.getElementById('jdBox').innerHTML = `<strong>${lang === 'ar' ? 'الوصف الوظيفي' : 'Job Description'}:</strong> <span class="badge badge-pts">${escapeHTML(roleObj[lang])}</span><ul>${duties.map(d => `<li>${escapeHTML(d)}</li>`).join('')}</ul>`;
   document.getElementById('staffCriteriaContainer').innerHTML = duties.map((d, idx) => {
     const val = staffRatings['d' + idx];
     return `<div class="criteria-row ${val !== undefined ? 'rated-done' : ''}"><div class="criteria-top"><div class="criteria-title">${escapeHTML(d)}</div>${renderRatingButtons('staff', 'd' + idx, val)}</div><div class="rubric-hint">${escapeHTML(val !== undefined ? rubrics[lang][val] : (lang === 'ar' ? 'اختر التقييم' : 'Select rating'))}</div></div>`;
   }).join('');
-
   const res = calcStaffScore(staffRatings, duties.length);
   document.getElementById('staffLiveScore').textContent = `${lang === 'ar' ? 'النتيجة' : 'Score'}: ${res.earned} / ${res.maxPossible} (${res.pct}%)`;
   document.getElementById('staffProgressBar').style.width = res.pct + '%';
 }
 
 function handlePhotoUpload(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = evt => { currentPhotoBase64 = evt.target.result; document.getElementById('branchPhotoPreviewBox').innerHTML = `<img src="${currentPhotoBase64}" class="photo-preview" />`; };
   reader.readAsDataURL(file);
@@ -893,9 +830,7 @@ function addPendingCapa() {
   const deadline = document.getElementById('capaDeadline').value;
   if (!issue || !owner) return;
   pendingCapas.push({ id: Date.now(), issue, owner, deadline: deadline || new Date().toISOString().split('T')[0], status: 'Open' });
-  document.getElementById('capaIssue').value = '';
-  document.getElementById('capaOwner').value = '';
-  renderPendingCapas();
+  document.getElementById('capaIssue').value = ''; document.getElementById('capaOwner').value = ''; renderPendingCapas();
 }
 
 function renderPendingCapas() {
@@ -903,11 +838,26 @@ function renderPendingCapas() {
 }
 
 async function postToGoogleScript(url, payloadObj) {
+  if (!url || !url.startsWith('http')) {
+    showToast(lang === 'ar' ? '⚠️ ضع رابط Google Apps Script الصحيح في الإعدادات!' : '⚠️ Set a valid Google Apps Script URL in Settings!');
+    return;
+  }
   payloadObj.userKey = (currentUser && USERS_DB[currentUser]) ? USERS_DB[currentUser].cloudKey : "default_user";
-  const formBody = new URLSearchParams();
-  formBody.append('data', JSON.stringify(payloadObj));
+  const jsonStr = JSON.stringify(payloadObj);
+
+  // إرسال عبر POST
   try {
+    const formBody = new URLSearchParams();
+    formBody.append('data', jsonStr);
     await fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: formBody });
+  } catch (e) {}
+
+  // إرسال احتياطي عبر Image Beacon فقط للبيانات الصغيرة
+  try {
+    if (jsonStr.length < 7000) {
+      const img = new Image();
+      img.src = `${url}?data=${encodeURIComponent(jsonStr)}&t=${Date.now()}`;
+    }
   } catch (e) {}
 }
 
@@ -932,26 +882,17 @@ async function saveBranchEval() {
   if (editingId) {
     const idx = historyData.findIndex(x => x.id === editingId);
     if (idx !== -1) historyData[idx] = record;
-    editingId = null;
-    document.getElementById('btnCancelBranchEdit').style.display = 'none';
-  } else {
-    historyData.unshift(record);
-  }
+    editingId = null; document.getElementById('btnCancelBranchEdit').style.display = 'none';
+  } else { historyData.unshift(record); }
 
   const savedCapasForEmail = [...pendingCapas];
   pendingCapas.forEach(c => capaList.unshift({ ...c, branchId, evalId: record.id }));
   saveAllStorage();
 
-  branchRatings = {};
-  pendingCapas = [];
-  currentPhotoBase64 = '';
-  document.getElementById('branchNotes').value = '';
-  document.getElementById('branchPhotoPreviewBox').innerHTML = '';
-  renderPendingCapas();
-  renderBranchCriteria();
-  renderDashboard();
+  branchRatings = {}; pendingCapas = []; currentPhotoBase64 = '';
+  document.getElementById('branchNotes').value = ''; document.getElementById('branchPhotoPreviewBox').innerHTML = '';
+  renderPendingCapas(); renderBranchCriteria(); renderDashboard();
 
-  // Prepare rich email payload
   const categorySummary = branchCategories.map(cat => {
     const cs = calcCategoryScore(cat, record.ratings);
     return { title: `${cat.icon} ${cat.en}`, earned: cs.earned, maxPts: cs.maxPossible, pct: cs.pct };
@@ -962,38 +903,24 @@ async function saveBranchEval() {
     const earnedPts = (v === 'NA' || v === undefined) ? 'N/A' : +((v / 5) * c.maxPts).toFixed(1);
     const stars = (typeof v === 'number') ? '★'.repeat(v) + '☆'.repeat(5 - v) : 'N/A';
     const statusText = v === 'NA' ? 'N/A' : (c.critical && v === 1 ? 'CRITICAL FAIL' : (v >= 4 ? 'Good' : (v === 3 ? 'Needs Follow-up' : 'Deficiency')));
-    return {
-      category: c.catEn,
-      criterion: c.en,
-      rawVal: v,
-      score: v === 'NA' ? 'N/A' : `${v}/5 ${stars}`,
-      earnedPts,
-      maxPts: c.maxPts,
-      critical: c.critical,
-      isCritFail: c.critical && v === 1,
-      statusText
-    };
+    return { category: c.catEn, criterion: c.en, rawVal: v, score: v === 'NA' ? 'N/A' : `${v}/5 ${stars}`, earnedPts, maxPts: c.maxPts, critical: c.critical, isCritFail: c.critical && v === 1, statusText };
   });
-
-  const lightRecord = { ...record, photo: '' };
-  const lightHistory = historyData.map(h => ({ ...h, photo: '' }));
 
   await postToGoogleScript(getActiveScriptUrl(), {
     action: 'branch_audit',
-    record: lightRecord,
+    record: { ...record, photo: '' },
     categorySummary,
     details: detailsArray,
     capas: savedCapasForEmail,
     emails: (localStorage.getItem('wh_notify_emails') || '').trim(),
-    fullBackup: { historyData: lightHistory, capaList, staffList }
+    fullBackup: { historyData: historyData.map(h => ({ ...h, photo: '' })), capaList, staffList }
   });
 
-  showToast(lang === 'ar' ? 'تم الحفظ وإرسال التقرير التفصيلي بنجاح!' : 'Saved & Detailed Report Sent!');
+  showToast(lang === 'ar' ? 'تم الحفظ وإرسال التقرير التفصيلي!' : 'Saved & Detailed Report Sent!');
 }
 
 async function saveStaffEval() {
-  const staffId = document.getElementById('staffSelect').value;
-  const person = staffList.find(s => s.id === staffId);
+  const person = staffList.find(s => s.id === document.getElementById('staffSelect').value);
   const dutiesCount = roles[person.role].jd[lang].length;
   if (Object.keys(staffRatings).length < dutiesCount) { showToast(lang === 'ar' ? 'قيّم جميع مهام الموظف أولاً' : 'Rate all duties first'); return; }
   const score = calcStaffScore(staffRatings, dutiesCount);
@@ -1012,29 +939,17 @@ async function saveStaffEval() {
 }
 
 function editRecord(id) {
-  const rec = historyData.find(x => x.id === id);
-  if (!rec) return;
+  const rec = historyData.find(x => x.id === id); if (!rec) return;
   editingId = id;
   if (rec.type === 'branch') {
-    switchTab('branchEval');
-    document.getElementById('branchSelect').value = rec.branchId;
-    document.getElementById('branchEvaluator').value = rec.evaluator || '';
-    document.getElementById('branchVisitDate').value = rec.visitDate;
-    document.getElementById('branchNotes').value = rec.notes || '';
-    branchRatings = { ...rec.ratings };
-    document.getElementById('btnCancelBranchEdit').style.display = 'inline-flex';
-    renderBranchCriteria();
+    switchTab('branchEval'); document.getElementById('branchSelect').value = rec.branchId; document.getElementById('branchEvaluator').value = rec.evaluator || '';
+    document.getElementById('branchVisitDate').value = rec.visitDate; document.getElementById('branchNotes').value = rec.notes || '';
+    branchRatings = { ...rec.ratings }; document.getElementById('btnCancelBranchEdit').style.display = 'inline-flex'; renderBranchCriteria();
   } else {
-    switchTab('staffEval');
-    document.getElementById('staffBranchFilter').value = rec.branchId;
-    populateStaffDropdown();
-    document.getElementById('staffSelect').value = rec.staffId;
-    document.getElementById('staffEvaluator').value = rec.evaluator || '';
-    document.getElementById('staffVisitDate').value = rec.visitDate;
-    document.getElementById('staffNotes').value = rec.notes || '';
-    staffRatings = { ...rec.ratings };
-    document.getElementById('btnCancelStaffEdit').style.display = 'inline-flex';
-    renderStaffRoleCriteria(true);
+    switchTab('staffEval'); document.getElementById('staffBranchFilter').value = rec.branchId; populateStaffDropdown();
+    document.getElementById('staffSelect').value = rec.staffId; document.getElementById('staffEvaluator').value = rec.evaluator || '';
+    document.getElementById('staffVisitDate').value = rec.visitDate; document.getElementById('staffNotes').value = rec.notes || '';
+    staffRatings = { ...rec.ratings }; document.getElementById('btnCancelStaffEdit').style.display = 'inline-flex'; renderStaffRoleCriteria(true);
   }
 }
 
@@ -1162,7 +1077,7 @@ function renderHistory() {
 function renderManageTeam() {
   document.getElementById('newEmpBranch').innerHTML = branches.map(b => `<option value="${b.id}">${escapeHTML(b[lang])}</option>`).join('');
   document.getElementById('newEmpRole').innerHTML = Object.keys(roles).map(k => `<option value="${k}">${escapeHTML(roles[k][lang])}</option>`).join('');
-  document.getElementById('gsheetUrl').value = getActiveScriptUrl();
+  document.getElementById('gsheetUrl').value = getActiveScriptUrl().startsWith('http') ? getActiveScriptUrl() : '';
   document.getElementById('notifyEmails').value = localStorage.getItem('wh_notify_emails') || '';
   document.getElementById('manageStaffTable').innerHTML = staffList.map((s, idx) => `<tr><td><strong>${escapeHTML(s[lang])}</strong></td><td><select onchange="transferStaff(${idx}, this.value)" style="width:auto; padding:5px;">${branches.map(b => `<option value="${b.id}" ${s.branch===b.id?'selected':''}>${escapeHTML(b[lang])}</option>`).join('')}</select></td><td>${escapeHTML(roles[s.role][lang])}</td><td><button class="btn btn-sm btn-danger" onclick="removeStaff(${idx})">${lang === 'ar' ? 'حذف' : 'Remove'}</button></td></tr>`).join('');
 }
@@ -1191,19 +1106,22 @@ function exportExcel() {
 }
 
 function saveSyncSettings() {
-  localStorage.setItem('wh_gsheet_url', document.getElementById('gsheetUrl').value.trim() || DEFAULT_SCRIPT_URL);
-  localStorage.setItem('wh_notify_emails', document.getElementById('notifyEmails').value.trim());
-  showToast(lang === 'ar' ? 'تم حفظ الإعدادات!' : 'Settings saved!');
+  const newUrl = document.getElementById('gsheetUrl').value.trim();
+  const newEmails = document.getElementById('notifyEmails').value.trim();
+  if (newUrl) localStorage.setItem('wh_gsheet_url', newUrl);
+  localStorage.setItem('wh_notify_emails', newEmails);
+  showToast(lang === 'ar' ? 'تم حفظ الإعدادات بنجاح!' : 'Settings saved!');
 }
 async function syncAllToCloud(silent = false) {
-  const lightHistory = historyData.map(h => ({ ...h, photo: '' }));
-  await postToGoogleScript(getActiveScriptUrl(), { action: 'full_sync', fullBackup: { historyData: lightHistory, capaList, staffList } });
+  await postToGoogleScript(getActiveScriptUrl(), { action: 'full_sync', fullBackup: { historyData: historyData.map(h => ({ ...h, photo: '' })), capaList, staffList } });
   if (!silent) showToast(lang === 'ar' ? 'تم رفع البيانات للسحابة!' : 'Data pushed to Cloud!');
 }
 async function pullFromCloud(silent = false) {
   if (!currentUser || !USERS_DB[currentUser]) return;
+  const url = getActiveScriptUrl();
+  if (!url || !url.startsWith('http')) return;
   try {
-    const res = await fetch(`${getActiveScriptUrl()}?user=${encodeURIComponent(USERS_DB[currentUser].cloudKey)}&t=${Date.now()}`);
+    const res = await fetch(`${url}?user=${encodeURIComponent(USERS_DB[currentUser].cloudKey)}&t=${Date.now()}`);
     const data = await res.json();
     if (data && (data.historyData || data.staffList)) {
       if (data.historyData) historyData = data.historyData;
