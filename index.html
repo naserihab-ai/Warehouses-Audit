@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1e1b4b" />
-  <title>Warehouses Audit</title>
+  <title>منظومة رقابة وتشغيل المخازن</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -479,9 +479,9 @@
 
 <script>
 // ================================================================
-// ⚠️ ضع رابط Google Apps Script الجديد هنا مكان النص التالي:
+// رابط Google Apps Script الجديد تم تثبيته بنجاح:
 // ================================================================
-const DEFAULT_SCRIPT_URL = "PUT_YOUR_NEW_SCRIPT_URL_HERE";
+const DEFAULT_SCRIPT_URL = "https://script.google.com/a/macros/breadfast.com/s/AKfycbz3y0UjSfq22ZGnwNAbChwjoC7-bKSFLDa6A2ICVEMtaXMcp_OEOdC8yODypI76wDlvFA/exec";
 
 // حسابات تسجيل الدخول
 const USERS_DB = {
@@ -845,14 +845,12 @@ async function postToGoogleScript(url, payloadObj) {
   payloadObj.userKey = (currentUser && USERS_DB[currentUser]) ? USERS_DB[currentUser].cloudKey : "default_user";
   const jsonStr = JSON.stringify(payloadObj);
 
-  // إرسال عبر POST
   try {
     const formBody = new URLSearchParams();
     formBody.append('data', jsonStr);
     await fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: formBody });
   } catch (e) {}
 
-  // إرسال احتياطي عبر Image Beacon فقط للبيانات الصغيرة
   try {
     if (jsonStr.length < 7000) {
       const img = new Image();
