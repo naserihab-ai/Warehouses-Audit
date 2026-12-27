@@ -32,76 +32,45 @@
       --star: #f59e0b;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
       --shadow-md: 0 10px 25px -5px rgba(30, 27, 75, 0.07), 0 4px 10px -2px rgba(30, 27, 75, 0.03);
-      --shadow-hover: 0 18px 36px -6px rgba(67, 56, 202, 0.18);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 70px; overflow-x: hidden; }
 
-    /* LOGIN SCREEN STYLES */
     #loginOverlay {
       position: fixed; inset: 0;
       background: linear-gradient(135deg, var(--primary-dark) 0%, #312e81 55%, var(--primary) 100%);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 10000; padding: 20px;
+      display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 20px;
     }
     .login-card {
-      background: #fff; width: 100%; max-width: 410px;
-      border-radius: 22px; padding: 34px 28px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
-      text-align: center;
+      background: #fff; width: 100%; max-width: 410px; border-radius: 22px; padding: 34px 28px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45); text-align: center;
     }
     .login-logo {
-      width: 64px; height: 64px; margin: 0 auto 14px;
-      background: var(--primary-soft); color: var(--primary);
-      border-radius: 18px; display: flex; align-items: center; justify-content: center;
-      font-size: 2rem; border: 1px solid var(--primary-border);
+      width: 64px; height: 64px; margin: 0 auto 14px; background: var(--primary-soft); color: var(--primary);
+      border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 2rem; border: 1px solid var(--primary-border);
     }
     .login-card h2 { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; }
     .login-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 22px; }
     .login-field { text-align: start; margin-bottom: 14px; }
     .login-error { color: var(--danger); font-size: 0.84rem; font-weight: 700; margin-bottom: 12px; display: none; }
 
-    @keyframes cardEntrance {
-      from { opacity: 0; transform: translateY(16px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes elasticStar {
-      0% { transform: scale(1); }
-      35% { transform: scale(1.48) rotate(-10deg); }
-      65% { transform: scale(0.9) rotate(5deg); }
-      100% { transform: scale(1.14) rotate(0deg); }
-    }
-    @keyframes stripeMove {
-      0% { background-position: 0 0; }
-      100% { background-position: 30px 0; }
-    }
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
-    }
-
     header {
       background: linear-gradient(125deg, var(--primary-dark) 0%, #312e81 55%, var(--primary) 100%);
-      color: #fff; padding: 16px 32px;
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 14px; position: sticky; top: 0; z-index: 100;
-      box-shadow: 0 6px 24px rgba(30, 27, 75, 0.22);
+      color: #fff; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 14px; position: sticky; top: 0; z-index: 100; box-shadow: 0 6px 24px rgba(30, 27, 75, 0.22);
     }
     .brand { display: flex; align-items: center; gap: 14px; }
     .brand-icon {
-      width: 44px; height: 44px; background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.28); color: #fff;
-      border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+      width: 44px; height: 44px; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
     }
     .brand h1 { font-size: 1.22rem; font-weight: 800; color: #fff; }
     .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
     .btn {
-      padding: 9px 16px; border-radius: 11px; border: none; cursor: pointer;
-      font-weight: 700; font-size: 0.86rem; transition: all 0.2s ease;
-      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 16px; border-radius: 11px; border: none; cursor: pointer; font-weight: 700; font-size: 0.86rem;
+      transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn:hover { transform: translateY(-2px); }
     .btn-lang { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
@@ -120,13 +89,40 @@
     .tab-btn.active { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; box-shadow: 0 6px 16px rgba(67, 56, 202, 0.28); }
 
     .section { display: none; }
-    .section.active { display: block; animation: cardEntrance 0.35s ease; }
+    .section.active { display: block; }
 
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 22px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; margin-bottom: 22px; }
 
     .card { background: var(--card); border-radius: 18px; padding: 24px; box-shadow: var(--shadow-md); border: 1px solid var(--border); margin-bottom: 20px; }
     .card.critical-border { border: 2px solid var(--danger); background: #fffafa; }
+
+    /* Category Block Styling */
+    .category-block {
+      border: 1.5px solid var(--primary-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 22px;
+      background: #f8faff;
+    }
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--primary-border);
+    }
+    .category-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
     .kpi-card { background: var(--card); border-radius: 16px; padding: 18px 20px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 15px; }
     .kpi-icon { width: 48px; height: 48px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
@@ -145,22 +141,23 @@
     .section-heading { font-size: 1.05rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
     .form-group { margin-bottom: 16px; }
     label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.9rem; color: var(--primary-dark); }
-    select, input, textarea { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 11px; font-size: 0.92rem; background: #f8faff; color: var(--text); }
-    select:focus, input:focus, textarea:focus { outline: none; background: #fff; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(67, 56, 202, 0.14); }
+    select, input, textarea { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 11px; font-size: 0.92rem; background: #ffffff; color: var(--text); }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(67, 56, 202, 0.14); }
 
-    .criteria-row { padding: 18px; border: 1.5px solid var(--border); border-radius: 14px; margin-bottom: 12px; background: #ffffff; display: flex; flex-direction: column; gap: 10px; }
-    .criteria-row.rated-done { border-inline-start: 5px solid var(--primary); background: #fafbff; }
+    .criteria-row { padding: 14px 16px; border: 1.5px solid var(--border); border-radius: 13px; margin-bottom: 10px; background: #ffffff; display: flex; flex-direction: column; gap: 8px; }
+    .criteria-row:last-child { margin-bottom: 0; }
+    .criteria-row.rated-done { border-inline-start: 5px solid var(--primary); }
     .criteria-row.crit-triggered { background: #fef2f2; border: 1.5px solid #fca5a5; border-inline-start: 5px solid var(--danger); }
     .criteria-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .criteria-title { font-weight: 700; font-size: 0.96rem; flex: 1; min-width: 240px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .criteria-title { font-weight: 700; font-size: 0.94rem; flex: 1; min-width: 240px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 
-    .rating-controls { display: flex; align-items: center; gap: 5px; background: var(--primary-soft); padding: 5px 12px; border-radius: 12px; border: 1px solid var(--primary-border); }
-    .star-btn { background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #cbd5e1; line-height: 1; padding: 2px; }
-    .star-btn.active { color: var(--star); animation: elasticStar 0.36s ease forwards; }
-    .na-btn { padding: 5px 11px; border-radius: 8px; border: 1px solid var(--primary-border); background: #fff; font-weight: 700; font-size: 0.78rem; cursor: pointer; color: var(--muted); margin-inline-start: 6px; }
+    .rating-controls { display: flex; align-items: center; gap: 5px; background: var(--primary-soft); padding: 4px 10px; border-radius: 11px; border: 1px solid var(--primary-border); }
+    .star-btn { background: none; border: none; font-size: 1.7rem; cursor: pointer; color: #cbd5e1; line-height: 1; padding: 2px; }
+    .star-btn.active { color: var(--star); }
+    .na-btn { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--primary-border); background: #fff; font-weight: 700; font-size: 0.78rem; cursor: pointer; color: var(--muted); margin-inline-start: 6px; }
     .na-btn.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
 
-    .rubric-hint { font-size: 0.84rem; color: #334155; background: var(--primary-soft); padding: 7px 13px; border-radius: 8px; border-inline-start: 3px solid var(--primary); }
+    .rubric-hint { font-size: 0.82rem; color: #334155; background: var(--primary-soft); padding: 6px 12px; border-radius: 8px; border-inline-start: 3px solid var(--primary); }
     .live-progress-wrap { width: 100%; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 8px; }
     .live-progress-bar { height: 100%; width: 0%; background-color: var(--primary); border-radius: 99px; transition: width 0.4s ease; }
 
@@ -187,7 +184,7 @@
     .capa-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 13px; padding: 16px; margin-top: 16px; }
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--primary-dark); color: #fff; padding: 14px 28px; border-radius: 12px; font-weight: 700; display: none; z-index: 9999; box-shadow: 0 12px 28px rgba(30, 27, 75, 0.35); }
     .sync-status-pill { font-size: 0.78rem; font-weight: 700; padding: 6px 14px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); display: inline-flex; align-items: center; gap: 7px; }
-    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; animation: pulseRing 2s infinite; }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; }
   </style>
 </head>
 <body>
@@ -500,7 +497,6 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// 1. ACCOUNTS CONFIGURATION (Add or modify users here)
 const USERS_DB = {
   "nasser": { pass: "1234", nameAr: "ناصر إيهاب", nameEn: "Nasser Ehab", cloudKey: "nasser_account" },
   "manager": { pass: "1234", nameAr: "مدير التشغيل", nameEn: "Operations Manager", cloudKey: "manager_account" }
@@ -509,25 +505,14 @@ const USERS_DB = {
 const DEFAULT_SCRIPT_URL = "https://script.google.com/a/macros/breadfast.com/s/AKfycbz6s78d9bOXiCWTzMvsGFy7mA_ZUtlY0pEmMoavujPZLooxJ4v8R-9QVLjg3zmtfm6IyA/exec";
 
 let currentUser = localStorage.getItem('wh_logged_user') || null;
-
-function getActiveScriptUrl() {
-  return (localStorage.getItem('wh_gsheet_url') || '').trim() || DEFAULT_SCRIPT_URL;
-}
-
-function getStorageKey(base) {
-  return `${base}_${currentUser || 'guest'}`;
-}
+function getActiveScriptUrl() { return (localStorage.getItem('wh_gsheet_url') || '').trim() || DEFAULT_SCRIPT_URL; }
+function getStorageKey(base) { return `${base}_${currentUser || 'guest'}`; }
 
 async function handleLogin() {
   const u = document.getElementById('loginUser').value.trim().toLowerCase();
   const p = document.getElementById('loginPass').value.trim();
   const errEl = document.getElementById('loginError');
-
-  if (!USERS_DB[u] || USERS_DB[u].pass !== p) {
-    errEl.style.display = 'block';
-    return;
-  }
-
+  if (!USERS_DB[u] || USERS_DB[u].pass !== p) { errEl.style.display = 'block'; return; }
   errEl.style.display = 'none';
   currentUser = u;
   localStorage.setItem('wh_logged_user', u);
@@ -549,12 +534,8 @@ function updateUserHeader() {
   if (!currentUser || !USERS_DB[currentUser]) return;
   const uObj = USERS_DB[currentUser];
   document.getElementById('activeUserBadge').textContent = lang === 'ar' ? uObj.nameAr : uObj.nameEn;
-  if (!document.getElementById('branchEvaluator').value) {
-    document.getElementById('branchEvaluator').value = lang === 'ar' ? uObj.nameAr : uObj.nameEn;
-  }
-  if (!document.getElementById('staffEvaluator').value) {
-    document.getElementById('staffEvaluator').value = lang === 'ar' ? uObj.nameAr : uObj.nameEn;
-  }
+  if (!document.getElementById('branchEvaluator').value) document.getElementById('branchEvaluator').value = lang === 'ar' ? uObj.nameAr : uObj.nameEn;
+  if (!document.getElementById('staffEvaluator').value) document.getElementById('staffEvaluator').value = lang === 'ar' ? uObj.nameAr : uObj.nameEn;
 }
 
 let lang = 'ar';
@@ -563,91 +544,107 @@ let branchBarInstance = null;
 let branchChartInstance = null;
 let staffChartInstance = null;
 
+// NEW: Categorized Branch Audit Framework (4 Categories, 100 Points Total)
+const branchCategories = [
+  {
+    id: 'cat_papers',
+    icon: '📄',
+    ar: 'قسم الأوراق والسجلات',
+    en: 'Paperwork & Logs',
+    items: [
+      { id: 'c_chiller', maxPts: 15, critical: true, ar: 'ورق التلاجات مكتمل ومحدث (درجات الحرارة)', en: 'Chiller / Freezer Temperature Logs' },
+      { id: 'c_raw', maxPts: 10, critical: true, ar: 'ورق فحص منتجات المادة الخام', en: 'Raw Material Inspection Sheets' },
+      { id: 'c_drystore', maxPts: 10, critical: false, ar: 'ورق الـ Dry Store مكتمل ومحدث', en: 'Dry Store Logs & Checklists' }
+    ]
+  },
+  {
+    id: 'cat_storage',
+    icon: '🛡️',
+    ar: 'قسم التخزين وسلامة الغذاء',
+    en: 'Storage & Food Safety',
+    items: [
+      { id: 'c_fefo', maxPts: 10, critical: true, ar: 'ترتيب FEFO (الوارد أولاً يُصرف أولاً)', en: 'FEFO Arrangement & Expiry Rotation' },
+      { id: 'c_shelf_clean', maxPts: 5, critical: false, ar: 'نظافة الشيلفات (الرفوف)', en: 'Shelf Cleanliness' },
+      { id: 'c_layout', maxPts: 5, critical: false, ar: 'ترتيب الشيلفات بشكل مظبوط مع Layout المخزن', en: 'Shelf Arrangement Matching Warehouse Layout' },
+      { id: 'c_raw_clean', maxPts: 5, critical: false, ar: 'نظافة الخامات', en: 'Raw Material Cleanliness' },
+      { id: 'c_allergen', maxPts: 5, critical: true, ar: 'تخصيص شيلف خاص بمسببات الحساسية', en: 'Dedicated Allergens Shelf' }
+    ]
+  },
+  {
+    id: 'cat_system',
+    icon: '💻',
+    ar: 'قسم السيستم والاستلامات',
+    en: 'System & Receiving',
+    items: [
+      { id: 'c_receiving', maxPts: 10, critical: false, ar: 'استلام الطلبيات بشكل صحيح على مدار الأسبوع', en: 'Accurate Weekly Order Receiving' },
+      { id: 'c_purchase', maxPts: 5, critical: false, ar: 'تسجيل الـ Purchase (المشتريات) على السيستم', en: 'Purchase System Recording' },
+      { id: 'c_kt', maxPts: 5, critical: false, ar: 'تسجيل الـ Kitchen Transfer (تحويلات المطبخ)', en: 'Kitchen Transfer Recording' },
+      { id: 'c_waste', maxPts: 5, critical: false, ar: 'تسجيل الـ Waste (الهالك) على السيستم', en: 'Waste System Recording' },
+      { id: 'c_wh_trans', maxPts: 5, critical: false, ar: 'تسجيل صرف للمطبخ / Warehouse Transaction', en: 'Warehouse Transaction / Kitchen Issue' }
+    ]
+  },
+  {
+    id: 'cat_clean',
+    icon: '✨',
+    ar: 'قسم النظافة والتنظيم',
+    en: 'Cleanliness & Organization',
+    items: [
+      { id: 'c_clean', maxPts: 5, critical: false, ar: 'النظافة العامة وترتيب المخزن', en: 'General Cleanliness & Organization' }
+    ]
+  }
+];
+
+// Flat list derived from categories for calculations & Excel/History
+const branchCriteria = branchCategories.flatMap(cat =>
+  cat.items.map(item => ({ ...item, catId: cat.id, catAr: cat.ar, catEn: cat.en }))
+);
+
 const uiDictionary = {
   ar: {
-    t_appTitle: 'منظومة رقابة وتشغيل المخازن',
-    langBtn: 'English',
-    t_syncNowBtn: '🔄 مزامنة الآن',
-    t_logoutBtn: 'خروج',
-    t_exportBtn: 'تصدير Excel',
-    tab_dashboard: 'لوحة المؤشرات',
-    tab_branchEval: 'تقييم فرع',
-    tab_staffEval: 'تقييم موظف',
-    tab_capaTab: 'الخطط التصحيحية',
-    tab_history: 'السجل التاريخي',
-    tab_manage: 'الإعدادات والمزامنة',
-    t_leaderboardHeading: '🏆 ترتيب الفروع حسب متوسط الجودة والالتزام',
-    t_branchBarTitle: '📊 مقارنة متوسط أداء الفروع (%)',
-    t_branchTrendTitle: '📈 تطور أداء الفروع بمرور الوقت',
-    t_weakestTitle: '⚠️ أضعف 3 معايير ومرات الفشل لكل فرع',
-    t_staffTrendTitle: '👤 تطور أداء موظف محدد',
-    t_teamSummaryTitle: '📋 ملخص تقييمات فريق المخازن',
+    t_appTitle: 'منظومة رقابة وتشغيل المخازن', langBtn: 'English', t_syncNowBtn: '🔄 مزامنة الآن', t_logoutBtn: 'خروج', t_exportBtn: 'تصدير Excel',
+    tab_dashboard: 'لوحة المؤشرات', tab_branchEval: 'تقييم فرع', tab_staffEval: 'تقييم موظف', tab_capaTab: 'الخطط التصحيحية', tab_history: 'السجل التاريخي', tab_manage: 'الإعدادات والمزامنة',
+    t_leaderboardHeading: '🏆 ترتيب الفروع حسب متوسط الجودة والالتزام', t_branchBarTitle: '📊 مقارنة متوسط أداء الفروع (%)', t_branchTrendTitle: '📈 تطور أداء الفروع بمرور الوقت',
+    t_weakestTitle: '⚠️ أضعف 3 معايير ومرات الفشل لكل فرع', t_staffTrendTitle: '👤 تطور أداء موظف محدد', t_teamSummaryTitle: '📋 ملخص تقييمات فريق المخازن',
     t_thName: 'الاسم', t_thBranch: 'الفرع', t_thRole: 'البوزيشن', t_thCount: 'عدد التقييمات', t_thAvg: 'المتوسط العام',
-    t_branchFormTitle: 'نموذج تقييم فرع', t_lblBranch: 'الفرع', t_lblEvaluator: 'اسم المقيّم', t_lblVisitDate: 'تاريخ الزيارة',
-    t_lblBranchNotes: 'ملاحظات الزيارة التفصيلية', t_lblPhoto: 'إرفاق صورة مخالفة',
-    t_capaAddTitle: '+ إضافة إجراء تصحيحي للمخالفات', t_btnAddCapa: 'إضافة للقائمة',
-    btnCancelBranchEdit: 'إلغاء التعديل', t_btnSaveBranch: 'حفظ ومزامنة التقييم',
-    t_staffFormTitle: 'تقييم أداء موظف حسب الوصف الوظيفي', t_lblStaffBranch: 'الفرع', t_lblStaffSelect: 'الموظف',
-    t_lblStaffEvaluator: 'اسم المقيّم', t_lblStaffDate: 'تاريخ التقييم', t_lblStaffNotes: 'ملاحظات الأداء',
-    btnCancelStaffEdit: 'إلغاء التعديل', t_btnSaveStaff: 'حفظ ومزامنة تقييم الموظف',
-    t_capaTrackerTitle: 'متابعة الخطط التصحيحية (CAPA)', t_cBranch: 'الفرع', t_cIssue: 'المخالفة / الإجراء',
-    t_cOwner: 'المسؤول', t_cDeadline: 'الديدلاين', t_cStatus: 'الحالة', t_cAction: 'تحديث',
-    t_historyTitle: 'السجل التاريخي للتقييمات', t_fType: 'النوع', t_optAll: 'الكل',
-    t_optBranch: 'تقييمات الفروع فقط', t_optStaff: 'تقييمات الموظفين فقط', t_fBranch: 'الفرع', t_fFrom: 'من تاريخ', t_fTo: 'إلى تاريخ',
-    t_addEmpTitle: 'إضافة موظف جديد', t_empAr: 'الاسم بالعربي', t_empEn: 'الاسم بالإنجليزي', t_empBranch: 'الفرع', t_empRole: 'البوزيشن', t_btnAddEmp: 'إضافة للقائمة',
-    t_syncTitle: 'المزامنة السحابية بين الأجهزة', t_syncDesc: 'أي حفظ بيتم رفعه تلقائياً لحسابك في Google Sheets وتقدر تسحبه من أي جهاز:',
-    t_lblScriptUrl: 'رابط Google Apps Script', t_lblNotifyEmail: 'إيميلات إضافية للتقارير (اختياري)',
-    t_btnSaveSync: 'حفظ الإعدادات', t_btnPushSync: 'رفع الداتا للشيت', t_btnPullSync: 'سحب الداتا من الشيت',
+    t_branchFormTitle: 'نموذج تقييم فرع (مقسم بالتصنيفات)', t_lblBranch: 'الفرع', t_lblEvaluator: 'اسم المقيّم', t_lblVisitDate: 'تاريخ الزيارة',
+    t_lblBranchNotes: 'ملاحظات الزيارة التفصيلية', t_lblPhoto: 'إرفاق صورة مخالفة', t_capaAddTitle: '+ إضافة إجراء تصحيحي للمخالفات', t_btnAddCapa: 'إضافة للقائمة',
+    btnCancelBranchEdit: 'إلغاء التعديل', t_btnSaveBranch: 'حفظ وإرسال التقرير التفصيلي', t_staffFormTitle: 'تقييم أداء موظف حسب الوصف الوظيفي',
+    t_lblStaffBranch: 'الفرع', t_lblStaffSelect: 'الموظف', t_lblStaffEvaluator: 'اسم المقيّم', t_lblStaffDate: 'تاريخ التقييم', t_lblStaffNotes: 'ملاحظات الأداء',
+    btnCancelStaffEdit: 'إلغاء التعديل', t_btnSaveStaff: 'حفظ ومزامنة تقييم الموظف', t_capaTrackerTitle: 'متابعة الخطط التصحيحية (CAPA)',
+    t_cBranch: 'الفرع', t_cIssue: 'المخالفة / الإجراء', t_cOwner: 'المسؤول', t_cDeadline: 'الديدلاين', t_cStatus: 'الحالة', t_cAction: 'تحديث',
+    t_historyTitle: 'السجل التاريخي للتقييمات', t_fType: 'النوع', t_optAll: 'الكل', t_optBranch: 'تقييمات الفروع فقط', t_optStaff: 'تقييمات الموظفين فقط',
+    t_fBranch: 'الفرع', t_fFrom: 'من تاريخ', t_fTo: 'إلى تاريخ', t_addEmpTitle: 'إضافة موظف جديد', t_empAr: 'الاسم بالعربي', t_empEn: 'الاسم بالإنجليزي',
+    t_empBranch: 'الفرع', t_empRole: 'البوزيشن', t_btnAddEmp: 'إضافة للقائمة', t_syncTitle: 'المزامنة السحابية بين الأجهزة',
+    t_syncDesc: 'أي حفظ بيتم رفعه تلقائياً لحسابك في Google Sheets وتقدر تسحبه من أي جهاز:', t_lblScriptUrl: 'رابط Google Apps Script',
+    t_lblNotifyEmail: 'إيميلات إضافية للتقارير (اختياري)', t_btnSaveSync: 'حفظ الإعدادات', t_btnPushSync: 'رفع الداتا للشيت', t_btnPullSync: 'سحب الداتا من الشيت',
     t_manageTeamTitle: 'إدارة الموظفين الحاليين', t_mName: 'الاسم', t_mBranch: 'الفرع الحالي', t_mRole: 'البوزيشن', t_mAction: 'إجراءات',
-    ph_evaluator: 'اسم المقيّم', ph_capaIssue: 'وصف الإجراء المطلوب', ph_capaOwner: 'المسؤول', ph_empAr: 'الاسم بالعربي', ph_empEn: 'English Name',
     status_open: 'مفتوح', status_progress: 'قيد التنفيذ', status_closed: 'مغلق / تم الحل'
   },
   en: {
-    t_appTitle: 'Warehouse Operations & Compliance Hub',
-    langBtn: 'عربي',
-    t_syncNowBtn: '🔄 Sync Now',
-    t_logoutBtn: 'Logout',
-    t_exportBtn: 'Export Excel',
-    tab_dashboard: 'Dashboard',
-    tab_branchEval: 'Branch Audit',
-    tab_staffEval: 'Staff Evaluation',
-    tab_capaTab: 'Action Items',
-    tab_history: 'History',
-    tab_manage: 'Settings & Sync',
-    t_leaderboardHeading: '🏆 Branch Compliance Leaderboard',
-    t_branchBarTitle: '📊 Branch Average Performance (%)',
-    t_branchTrendTitle: '📈 Branch Performance Trend',
-    t_weakestTitle: '⚠️ Top 3 Weakest Criteria',
-    t_staffTrendTitle: '👤 Individual Staff Performance Trend',
-    t_teamSummaryTitle: '📋 Warehouse Team Summary',
+    t_appTitle: 'Warehouse Operations & Compliance Hub', langBtn: 'عربي', t_syncNowBtn: '🔄 Sync Now', t_logoutBtn: 'Logout', t_exportBtn: 'Export Excel',
+    tab_dashboard: 'Dashboard', tab_branchEval: 'Branch Audit', tab_staffEval: 'Staff Evaluation', tab_capaTab: 'Action Items', tab_history: 'History', tab_manage: 'Settings & Sync',
+    t_leaderboardHeading: '🏆 Branch Compliance Leaderboard', t_branchBarTitle: '📊 Branch Average Performance (%)', t_branchTrendTitle: '📈 Branch Performance Trend',
+    t_weakestTitle: '⚠️ Top 3 Weakest Criteria', t_staffTrendTitle: '👤 Individual Staff Performance Trend', t_teamSummaryTitle: '📋 Warehouse Team Summary',
     t_thName: 'Name', t_thBranch: 'Branch', t_thRole: 'Position', t_thCount: 'Audits', t_thAvg: 'Avg Score',
-    t_branchFormTitle: 'Branch Audit Form', t_lblBranch: 'Branch', t_lblEvaluator: 'Evaluator', t_lblVisitDate: 'Visit Date',
-    t_lblBranchNotes: 'Detailed Notes', t_lblPhoto: 'Attach Violation Photo',
-    t_capaAddTitle: '+ Add Corrective Action', t_btnAddCapa: 'Add',
-    btnCancelBranchEdit: 'Cancel', t_btnSaveBranch: 'Save & Cloud Sync',
-    t_staffFormTitle: 'Staff Performance Evaluation', t_lblStaffBranch: 'Branch', t_lblStaffSelect: 'Employee',
-    t_lblStaffEvaluator: 'Evaluator', t_lblStaffDate: 'Date', t_lblStaffNotes: 'Notes',
-    btnCancelStaffEdit: 'Cancel', t_btnSaveStaff: 'Save & Sync Staff Eval',
-    t_capaTrackerTitle: 'Corrective Actions (CAPA)', t_cBranch: 'Branch', t_cIssue: 'Issue',
-    t_cOwner: 'Owner', t_cDeadline: 'Deadline', t_cStatus: 'Status', t_cAction: 'Update',
-    t_historyTitle: 'Complete Audit History', t_fType: 'Type', t_optAll: 'All',
-    t_optBranch: 'Branch Audits', t_optStaff: 'Staff Evals', t_fBranch: 'Branch', t_fFrom: 'From', t_fTo: 'To',
-    t_addEmpTitle: 'Add Employee', t_empAr: 'Arabic Name', t_empEn: 'English Name', t_empBranch: 'Branch', t_empRole: 'Position', t_btnAddEmp: 'Add',
-    t_syncTitle: 'Cross-Device Cloud Sync', t_syncDesc: 'All records auto-sync to your account in Google Sheets across Laptop & Mobile:',
-    t_lblScriptUrl: 'Google Apps Script URL', t_lblNotifyEmail: 'Additional Emails (optional)',
-    t_btnSaveSync: 'Save Settings', t_btnPushSync: 'Push to Sheet', t_btnPullSync: 'Pull from Sheet',
+    t_branchFormTitle: 'Branch Audit Form (By Category)', t_lblBranch: 'Branch', t_lblEvaluator: 'Evaluator', t_lblVisitDate: 'Visit Date',
+    t_lblBranchNotes: 'Detailed Notes', t_lblPhoto: 'Attach Violation Photo', t_capaAddTitle: '+ Add Corrective Action', t_btnAddCapa: 'Add',
+    btnCancelBranchEdit: 'Cancel', t_btnSaveBranch: 'Save & Send Detailed Report', t_staffFormTitle: 'Staff Performance Evaluation',
+    t_lblStaffBranch: 'Branch', t_lblStaffSelect: 'Employee', t_lblStaffEvaluator: 'Evaluator', t_lblStaffDate: 'Date', t_lblStaffNotes: 'Notes',
+    btnCancelStaffEdit: 'Cancel', t_btnSaveStaff: 'Save & Sync Staff Eval', t_capaTrackerTitle: 'Corrective Actions (CAPA)',
+    t_cBranch: 'Branch', t_cIssue: 'Issue', t_cOwner: 'Owner', t_cDeadline: 'Deadline', t_cStatus: 'Status', t_cAction: 'Update',
+    t_historyTitle: 'Complete Audit History', t_fType: 'Type', t_optAll: 'All', t_optBranch: 'Branch Audits', t_optStaff: 'Staff Evals',
+    t_fBranch: 'Branch', t_fFrom: 'From', t_fTo: 'To', t_addEmpTitle: 'Add Employee', t_empAr: 'Arabic Name', t_empEn: 'English Name',
+    t_empBranch: 'Branch', t_empRole: 'Position', t_btnAddEmp: 'Add', t_syncTitle: 'Cross-Device Cloud Sync',
+    t_syncDesc: 'All records auto-sync to your account in Google Sheets across Laptop & Mobile:', t_lblScriptUrl: 'Google Apps Script URL',
+    t_lblNotifyEmail: 'Additional Emails (optional)', t_btnSaveSync: 'Save Settings', t_btnPushSync: 'Push to Sheet', t_btnPullSync: 'Pull from Sheet',
     t_manageTeamTitle: 'Manage Team', t_mName: 'Name', t_mBranch: 'Branch', t_mRole: 'Position', t_mAction: 'Actions',
-    ph_evaluator: 'Evaluator Name', ph_capaIssue: 'Required Action', ph_capaOwner: 'Owner', ph_empAr: 'Arabic Name', ph_empEn: 'English Name',
     status_open: 'Open', status_progress: 'In Progress', status_closed: 'Closed'
   }
 };
 
 function applyStaticTranslations() {
   const dict = uiDictionary[lang];
-  Object.keys(dict).forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = dict[id];
-  });
+  Object.keys(dict).forEach(id => { const el = document.getElementById(id); if (el) el.textContent = dict[id]; });
 }
 
 const branches = [
@@ -658,47 +655,23 @@ const branches = [
 ];
 
 const roles = {
-  tl: {
-    ar: 'تيم ليدر أمين مخزن', en: 'Team Leader Warehouse Specialist',
-    jd: {
-      ar: ['الالتزام بمواعيد الحضور والانصراف والانضباط', 'توزيع الشغل والمهام اليومية على فريق المخزن', 'متابعة الاستوكات والأرصدة بانتظام', 'إجراء الجرد الدوري والمفاجئ', 'إعداد وعمل طلبيات الفرع', 'التعامل على سيستم Odoo في طلب الطلبيات وتقفيل فواتير أوامر الشراء'],
-      en: ['Punctuality, attendance, and schedule adherence', 'Distributing daily tasks and supervising the warehouse team', 'Regularly monitoring stock levels and inventory balances', 'Conducting periodic and spot inventory counts', 'Preparing and placing branch replenishment orders', 'Operating Odoo system for purchase orders and closing PO invoices']
-    }
-  },
-  spec: {
-    ar: 'أمين مخزن', en: 'Warehouse Specialist',
-    jd: {
-      ar: ['الالتزام بمواعيد الحضور والانصراف والانضباط', 'إجراء الجرد الفعلي ومطابقة الأرصدة', 'استلام الطلبيات وفحص الكميات والجودة', 'تسجيل الاستلامات والبيانات على السيستم بدقة', 'متابعة الاستوكات وتواريخ الصلاحية', 'إعداد وتجهيز طلبيات الفرع'],
-      en: ['Punctuality, attendance, and schedule adherence', 'Conducting physical inventory counts and reconciling stock', 'Receiving orders and inspecting quantities and quality', 'Accurately recording received orders and data on the system', 'Monitoring stock levels and expiration dates', 'Preparing and organizing branch stock orders']
-    }
-  },
-  picker: {
-    ar: 'بيكر', en: 'Warehouse Picker',
-    jd: {
-      ar: ['الالتزام بمواعيد الحضور والانصراف والانضباط', 'استلام الطلبيات وتسكينها في أماكنها وفقاً لقاعدة FEFO', 'المساعدة في أعمال الجرد الدوري للمخزن', 'تسجيل حركات السيستم بدقة (Purchase - Kitchen Transfer - Warehouse Transaction - Waste)'],
-      en: ['Punctuality, attendance, and schedule adherence', 'Receiving deliveries and shelving items strictly according to FEFO', 'Assisting in periodic warehouse inventory counts', 'Accurately recording system transactions (Purchase - Kitchen Transfer - Warehouse Transaction - Waste)']
-    }
-  },
-  worker: {
-    ar: 'وركر', en: 'Worker',
-    jd: {
-      ar: ['الالتزام بمواعيد الحضور والانصراف والانضباط', 'تحميل وتنزيل ومناولة البضائع بأمان', 'الحفاظ على نظافة وترتيب المخزن والممرات', 'مساعدة التيم في الترتيب وتنفيذ تعليمات الليدر'],
-      en: ['Punctuality, attendance, and schedule adherence', 'Safe loading, unloading, and material handling', 'Maintaining cleanliness and order of warehouse and aisles', 'Assisting the team with organization and following leader instructions']
-    }
-  }
+  tl: { ar: 'تيم ليدر أمين مخزن', en: 'Team Leader Warehouse Specialist', jd: {
+    ar: ['الالتزام بمواعيد الحضور والانصراف والانضباط', 'توزيع الشغل والمهام اليومية على فريق المخزن', 'متابعة الاستوكات والأرصدة بانتظام', 'إجراء الجرد الدوري والمفاجئ', 'إعداد وعمل طلبيات الفرع', 'التعامل على سيستم Odoo في طلب الطلبيات وتقفيل فواتير أوامر الشراء'],
+    en: ['Punctuality, attendance, and schedule adherence', 'Distributing daily tasks and supervising the warehouse team', 'Regularly monitoring stock levels and inventory balances', 'Conducting periodic and spot inventory counts', 'Preparing and placing branch replenishment orders', 'Operating Odoo system for purchase orders and closing PO invoices']
+  }},
+  spec: { ar: 'أمين مخزن', en: 'Warehouse Specialist', jd: {
+    ar: ['الالتزام بمواعيد الحضور والانصراف والانضباط', 'إجراء الجرد الفعلي ومطابقة الأرصدة', 'استلام الطلبيات وفحص الكميات والجودة', 'تسجيل الاستلامات والبيانات على السيستم بدقة', 'متابعة الاستوكات وتواريخ الصلاحية', 'إعداد وتجهيز طلبيات الفرع'],
+    en: ['Punctuality, attendance, and schedule adherence', 'Conducting physical inventory counts and reconciling stock', 'Receiving orders and inspecting quantities and quality', 'Accurately recording received orders and data on the system', 'Monitoring stock levels and expiration dates', 'Preparing and organizing branch stock orders']
+  }},
+  picker: { ar: 'بيكر', en: 'Warehouse Picker', jd: {
+    ar: ['الالتزام بمواعيد الحضور والانصراف والانضباط', 'استلام الطلبيات وتسكينها في أماكنها وفقاً لقاعدة FEFO', 'المساعدة في أعمال الجرد الدوري للمخزن', 'تسجيل حركات السيستم بدقة (Purchase - Kitchen Transfer - Warehouse Transaction - Waste)'],
+    en: ['Punctuality, attendance, and schedule adherence', 'Receiving deliveries and shelving items strictly according to FEFO', 'Assisting in periodic warehouse inventory counts', 'Accurately recording system transactions (Purchase - Kitchen Transfer - Warehouse Transaction - Waste)']
+  }},
+  worker: { ar: 'وركر', en: 'Worker', jd: {
+    ar: ['الالتزام بمواعيد الحضور والانصراف والانضباط', 'تحميل وتنزيل ومناولة البضائع بأمان', 'الحفاظ على نظافة وترتيب المخزن والممرات', 'مساعدة التيم في الترتيب وتنفيذ تعليمات الليدر'],
+    en: ['Punctuality, attendance, and schedule adherence', 'Safe loading, unloading, and material handling', 'Maintaining cleanliness and order of warehouse and aisles', 'Assisting the team with organization and following leader instructions']
+  }}
 };
-
-const branchCriteria = [
-  { id: 'c_fefo', maxPts: 15, critical: true, ar: 'ترتيب FEFO (الوارد أولاً يُصرف أولاً)', en: 'FEFO Arrangement & Expiry Rotation' },
-  { id: 'c_chiller', maxPts: 15, critical: true, ar: 'ورق التلاجات مكتمل ومحدث (درجات الحرارة)', en: 'Chiller / Freezer Temperature Logs' },
-  { id: 'c_allergen', maxPts: 15, critical: true, ar: 'تخصيص شيلف خاص بمسببات الحساسية', en: 'Dedicated Allergens Shelf' },
-  { id: 'c_raw', maxPts: 10, critical: true, ar: 'ورق فحص منتجات المادة الخام', en: 'Raw Material Inspection Sheets' },
-  { id: 'c_data', maxPts: 10, critical: false, ar: 'تسجيل الداتا مظبوط (Purchase - Waste - Kitchen Transfer - صرف للمطبخ)', en: 'Accurate System Data (Purchase, Waste, Transfer, Issue)' },
-  { id: 'c_receiving', maxPts: 10, critical: false, ar: 'استلام الطلبيات بشكل صحيح على مدار الأسبوع', en: 'Accurate Weekly Order Receiving' },
-  { id: 'c_kt', maxPts: 10, critical: false, ar: 'تسجيل الـ Kitchen Transfer مظبوط', en: 'Accurate Kitchen Transfer Recording' },
-  { id: 'c_drystore', maxPts: 10, critical: false, ar: 'ورق الـ Dry Store مكتمل ومحدث', en: 'Dry Store Logs & Checklists' },
-  { id: 'c_clean', maxPts: 5, critical: false, ar: 'النظافة العامة وترتيب المخزن', en: 'General Cleanliness & Organization' }
-];
 
 const rubrics = {
   ar: {
@@ -753,24 +726,13 @@ let staffRatings = {};
 let pendingCapas = [];
 let currentPhotoBase64 = '';
 
-function escapeHTML(str) {
-  if (!str) return '';
-  return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
-}
-
+function escapeHTML(str) { return !str ? '' : String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m])); }
 function saveAllStorage() {
   localStorage.setItem(getStorageKey('wh_staff'), JSON.stringify(staffList));
   localStorage.setItem(getStorageKey('wh_history'), JSON.stringify(historyData));
   localStorage.setItem(getStorageKey('wh_capa'), JSON.stringify(capaList));
 }
-
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.style.display = 'block';
-  setTimeout(() => t.style.display = 'none', 3600);
-}
-
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 3600); }
 function toggleLang() {
   lang = lang === 'ar' ? 'en' : 'ar';
   document.documentElement.lang = lang;
@@ -778,7 +740,6 @@ function toggleLang() {
   updateUserHeader();
   renderAll();
 }
-
 function switchTab(id) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -788,6 +749,18 @@ function switchTab(id) {
   if (id === 'history') renderHistory();
   if (id === 'capaTab') renderCapaTable();
   if (id === 'manage') renderManageTeam();
+}
+
+function calcCategoryScore(cat, ratingsObj) {
+  let earned = 0, maxPossible = 0;
+  cat.items.forEach(c => {
+    const val = ratingsObj[c.id];
+    if (val === 'NA' || val === undefined) return;
+    earned += (val / 5) * c.maxPts;
+    maxPossible += c.maxPts;
+  });
+  const pct = maxPossible > 0 ? Math.round((earned / maxPossible) * 100) : 0;
+  return { earned: +earned.toFixed(1), maxPossible: +maxPossible.toFixed(1), pct };
 }
 
 function calcBranchScore(ratingsObj) {
@@ -811,8 +784,7 @@ function calcStaffScore(ratingsObj, dutiesCount) {
     earned += val;
     maxPossible += 5;
   }
-  const pct = maxPossible > 0 ? Math.round((earned / maxPossible) * 100) : 0;
-  return { earned, maxPossible, pct };
+  return { earned, maxPossible, pct: maxPossible > 0 ? Math.round((earned / maxPossible) * 100) : 0 };
 }
 
 function renderRatingButtons(type, key, currentVal) {
@@ -821,41 +793,50 @@ function renderRatingButtons(type, key, currentVal) {
     const active = (typeof currentVal === 'number' && currentVal >= i) ? 'active' : '';
     html += `<button type="button" class="star-btn ${active}" onclick="setRating('${type}','${key}',${i})">★</button>`;
   }
-  const naActive = currentVal === 'NA' ? 'active' : '';
-  html += `<button type="button" class="na-btn ${naActive}" onclick="setRating('${type}','${key}','NA')">N/A</button>`;
-  html += `</div>`;
+  html += `<button type="button" class="na-btn ${currentVal === 'NA' ? 'active' : ''}" onclick="setRating('${type}','${key}','NA')">N/A</button></div>`;
   return html;
 }
 
 function setRating(type, key, val) {
-  if (type === 'branch') {
-    branchRatings[key] = val;
-    renderBranchCriteria();
-  } else {
-    staffRatings[key] = val;
-    renderStaffRoleCriteria(true);
-  }
+  if (type === 'branch') { branchRatings[key] = val; renderBranchCriteria(); }
+  else { staffRatings[key] = val; renderStaffRoleCriteria(true); }
 }
 
 function renderBranchCriteria() {
   const cont = document.getElementById('branchCriteriaContainer');
-  cont.innerHTML = branchCriteria.map(c => {
-    const val = branchRatings[c.id];
-    const isCritFail = c.critical && val === 1;
-    const isRated = val !== undefined;
-    const hint = isRated ? rubrics[lang][val] : (lang === 'ar' ? 'اختر التقييم من 1 إلى 5 نجوم أو N/A' : 'Select 1-5 stars or N/A');
-    const ptsLabel = lang === 'ar' ? `${c.maxPts} نقطة` : `${c.maxPts} Pts`;
-    return `
-      <div class="criteria-row ${isCritFail ? 'crit-triggered' : (isRated ? 'rated-done' : '')}">
-        <div class="criteria-top">
-          <div class="criteria-title">
-            <span>${escapeHTML(c[lang])}</span>
-            <span class="badge badge-pts">${ptsLabel}</span>
-            ${c.critical ? `<span class="badge badge-red">CRITICAL</span>` : ''}
+  cont.innerHTML = branchCategories.map(cat => {
+    const catScore = calcCategoryScore(cat, branchRatings);
+    const catBadgeColor = catScore.maxPossible === 0 ? 'badge-gray' : (catScore.pct >= 85 ? 'badge-green' : (catScore.pct >= 65 ? 'badge-yellow' : 'badge-red'));
+    const itemsHtml = cat.items.map(c => {
+      const val = branchRatings[c.id];
+      const isCritFail = c.critical && val === 1;
+      const isRated = val !== undefined;
+      const hint = isRated ? rubrics[lang][val] : (lang === 'ar' ? 'اختر التقييم من 1 إلى 5 نجوم أو N/A' : 'Select 1-5 stars or N/A');
+      const ptsLabel = lang === 'ar' ? `${c.maxPts} نقطة` : `${c.maxPts} Pts`;
+      return `
+        <div class="criteria-row ${isCritFail ? 'crit-triggered' : (isRated ? 'rated-done' : '')}">
+          <div class="criteria-top">
+            <div class="criteria-title">
+              <span>${escapeHTML(c[lang])}</span>
+              <span class="badge badge-pts">${ptsLabel}</span>
+              ${c.critical ? `<span class="badge badge-red">CRITICAL</span>` : ''}
+            </div>
+            ${renderRatingButtons('branch', c.id, val)}
           </div>
-          ${renderRatingButtons('branch', c.id, val)}
+          <div class="rubric-hint">${escapeHTML(hint)}</div>
         </div>
-        <div class="rubric-hint">${escapeHTML(hint)}</div>
+      `;
+    }).join('');
+
+    return `
+      <div class="category-block">
+        <div class="category-header">
+          <div class="category-title"><span>${cat.icon}</span><span>${escapeHTML(cat[lang])}</span></div>
+          <div>
+            <span class="badge ${catBadgeColor}">${catScore.earned} / ${catScore.maxPossible} Pts (${catScore.maxPossible ? catScore.pct + '%' : '--'})</span>
+          </div>
+        </div>
+        ${itemsHtml}
       </div>
     `;
   }).join('');
@@ -884,28 +865,13 @@ function renderStaffRoleCriteria(keep = false) {
   const person = staffList.find(s => s.id === staffId);
   if (!person) return;
   if (!keep) staffRatings = {};
-
   const roleObj = roles[person.role];
   const duties = roleObj.jd[lang];
 
-  document.getElementById('jdBox').innerHTML = `
-    <strong>${lang === 'ar' ? 'الوصف الوظيفي' : 'Job Description'}:</strong> <span class="badge badge-pts">${escapeHTML(roleObj[lang])}</span>
-    <ul>${duties.map(d => `<li>${escapeHTML(d)}</li>`).join('')}</ul>
-  `;
-
+  document.getElementById('jdBox').innerHTML = `<strong>${lang === 'ar' ? 'الوصف الوظيفي' : 'Job Description'}:</strong> <span class="badge badge-pts">${escapeHTML(roleObj[lang])}</span><ul>${duties.map(d => `<li>${escapeHTML(d)}</li>`).join('')}</ul>`;
   document.getElementById('staffCriteriaContainer').innerHTML = duties.map((d, idx) => {
     const val = staffRatings['d' + idx];
-    const isRated = val !== undefined;
-    const hint = isRated ? rubrics[lang][val] : (lang === 'ar' ? 'اختر التقييم' : 'Select rating');
-    return `
-      <div class="criteria-row ${isRated ? 'rated-done' : ''}">
-        <div class="criteria-top">
-          <div class="criteria-title">${escapeHTML(d)}</div>
-          ${renderRatingButtons('staff', 'd' + idx, val)}
-        </div>
-        <div class="rubric-hint">${escapeHTML(hint)}</div>
-      </div>
-    `;
+    return `<div class="criteria-row ${val !== undefined ? 'rated-done' : ''}"><div class="criteria-top"><div class="criteria-title">${escapeHTML(d)}</div>${renderRatingButtons('staff', 'd' + idx, val)}</div><div class="rubric-hint">${escapeHTML(val !== undefined ? rubrics[lang][val] : (lang === 'ar' ? 'اختر التقييم' : 'Select rating'))}</div></div>`;
   }).join('');
 
   const res = calcStaffScore(staffRatings, duties.length);
@@ -917,10 +883,7 @@ function handlePhotoUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = function(evt) {
-    currentPhotoBase64 = evt.target.result;
-    document.getElementById('branchPhotoPreviewBox').innerHTML = `<img src="${currentPhotoBase64}" class="photo-preview" />`;
-  };
+  reader.onload = evt => { currentPhotoBase64 = evt.target.result; document.getElementById('branchPhotoPreviewBox').innerHTML = `<img src="${currentPhotoBase64}" class="photo-preview" />`; };
   reader.readAsDataURL(file);
 }
 
@@ -936,25 +899,14 @@ function addPendingCapa() {
 }
 
 function renderPendingCapas() {
-  document.getElementById('pendingCapaList').innerHTML = pendingCapas.map((c, idx) => `
-    <div style="display:flex; justify-content:space-between; align-items:center; background:#fff; padding:6px 10px; border-radius:8px; margin-top:6px; font-size:0.85rem;">
-      <span><strong>${escapeHTML(c.issue)}</strong> — ${escapeHTML(c.owner)} (${c.deadline})</span>
-      <button type="button" class="btn btn-sm btn-danger" onclick="pendingCapas.splice(${idx},1); renderPendingCapas();">×</button>
-    </div>
-  `).join('');
+  document.getElementById('pendingCapaList').innerHTML = pendingCapas.map((c, idx) => `<div style="display:flex; justify-content:space-between; align-items:center; background:#fff; padding:6px 10px; border-radius:8px; margin-top:6px; font-size:0.85rem;"><span><strong>${escapeHTML(c.issue)}</strong> — ${escapeHTML(c.owner)} (${c.deadline})</span><button type="button" class="btn btn-sm btn-danger" onclick="pendingCapas.splice(${idx},1); renderPendingCapas();">×</button></div>`).join('');
 }
 
 async function postToGoogleScript(url, payloadObj) {
-  const userKey = (currentUser && USERS_DB[currentUser]) ? USERS_DB[currentUser].cloudKey : "default_user";
-  payloadObj.userKey = userKey;
-
-  const encoded = encodeURIComponent(JSON.stringify(payloadObj));
-  const beacon = new Image();
-  beacon.src = `${url}?data=${encoded}&t=${Date.now()}`;
-
+  payloadObj.userKey = (currentUser && USERS_DB[currentUser]) ? USERS_DB[currentUser].cloudKey : "default_user";
+  const formBody = new URLSearchParams();
+  formBody.append('data', JSON.stringify(payloadObj));
   try {
-    const formBody = new URLSearchParams();
-    formBody.append('data', JSON.stringify(payloadObj));
     await fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: formBody });
   } catch (e) {}
 }
@@ -972,19 +924,9 @@ async function saveBranchEval() {
   const notes = document.getElementById('branchNotes').value.trim();
 
   const record = {
-    id: editingId || Date.now(),
-    type: 'branch',
-    branchId,
-    branchName: branchObj ? branchObj.en : branchId,
-    evaluator,
-    visitDate,
-    ratings: { ...branchRatings },
-    earned: score.earned,
-    maxPossible: score.maxPossible,
-    pct: score.pct,
-    criticalFailed: score.criticalFailed,
-    notes,
-    photo: currentPhotoBase64
+    id: editingId || Date.now(), type: 'branch', branchId, branchName: branchObj ? branchObj.en : branchId,
+    evaluator, visitDate, ratings: { ...branchRatings }, earned: score.earned, maxPossible: score.maxPossible,
+    pct: score.pct, criticalFailed: score.criticalFailed, notes, photo: currentPhotoBase64
   };
 
   if (editingId) {
@@ -996,6 +938,7 @@ async function saveBranchEval() {
     historyData.unshift(record);
   }
 
+  const savedCapasForEmail = [...pendingCapas];
   pendingCapas.forEach(c => capaList.unshift({ ...c, branchId, evalId: record.id }));
   saveAllStorage();
 
@@ -1008,69 +951,63 @@ async function saveBranchEval() {
   renderBranchCriteria();
   renderDashboard();
 
-  const scriptUrl = getActiveScriptUrl();
-  const emails = (localStorage.getItem('wh_notify_emails') || '').trim();
-  const detailsArray = branchCriteria.map(c => ({
-    criterion: c.en,
-    score: record.ratings[c.id] === 'NA' ? 'N/A' : record.ratings[c.id] + '/5',
-    maxPts: c.maxPts
-  }));
+  // Prepare rich email payload
+  const categorySummary = branchCategories.map(cat => {
+    const cs = calcCategoryScore(cat, record.ratings);
+    return { title: `${cat.icon} ${cat.en}`, earned: cs.earned, maxPts: cs.maxPossible, pct: cs.pct };
+  });
+
+  const detailsArray = branchCriteria.map(c => {
+    const v = record.ratings[c.id];
+    const earnedPts = (v === 'NA' || v === undefined) ? 'N/A' : +((v / 5) * c.maxPts).toFixed(1);
+    const stars = (typeof v === 'number') ? '★'.repeat(v) + '☆'.repeat(5 - v) : 'N/A';
+    const statusText = v === 'NA' ? 'N/A' : (c.critical && v === 1 ? 'CRITICAL FAIL' : (v >= 4 ? 'Good' : (v === 3 ? 'Needs Follow-up' : 'Deficiency')));
+    return {
+      category: c.catEn,
+      criterion: c.en,
+      rawVal: v,
+      score: v === 'NA' ? 'N/A' : `${v}/5 ${stars}`,
+      earnedPts,
+      maxPts: c.maxPts,
+      critical: c.critical,
+      isCritFail: c.critical && v === 1,
+      statusText
+    };
+  });
+
   const lightRecord = { ...record, photo: '' };
   const lightHistory = historyData.map(h => ({ ...h, photo: '' }));
 
-  await postToGoogleScript(scriptUrl, {
+  await postToGoogleScript(getActiveScriptUrl(), {
     action: 'branch_audit',
     record: lightRecord,
+    categorySummary,
     details: detailsArray,
-    emails: emails,
+    capas: savedCapasForEmail,
+    emails: (localStorage.getItem('wh_notify_emails') || '').trim(),
     fullBackup: { historyData: lightHistory, capaList, staffList }
   });
-  showToast(lang === 'ar' ? 'تم الحفظ والمزامنة على السحابة بنجاح!' : 'Saved & Synced to Cloud!');
+
+  showToast(lang === 'ar' ? 'تم الحفظ وإرسال التقرير التفصيلي بنجاح!' : 'Saved & Detailed Report Sent!');
 }
 
 async function saveStaffEval() {
   const staffId = document.getElementById('staffSelect').value;
   const person = staffList.find(s => s.id === staffId);
   const dutiesCount = roles[person.role].jd[lang].length;
-  if (Object.keys(staffRatings).length < dutiesCount) {
-    showToast(lang === 'ar' ? 'قيّم جميع مهام الموظف أولاً' : 'Rate all duties first');
-    return;
-  }
-  const evaluator = document.getElementById('staffEvaluator').value.trim() || 'Supervisor';
-  const visitDate = document.getElementById('staffVisitDate').value || new Date().toISOString().split('T')[0];
+  if (Object.keys(staffRatings).length < dutiesCount) { showToast(lang === 'ar' ? 'قيّم جميع مهام الموظف أولاً' : 'Rate all duties first'); return; }
   const score = calcStaffScore(staffRatings, dutiesCount);
-
   const record = {
-    id: editingId || Date.now(),
-    type: 'staff',
-    branchId: person.branch,
-    staffId: person.id,
-    roleKey: person.role,
-    evaluator,
-    visitDate,
-    ratings: { ...staffRatings },
-    earned: score.earned,
-    maxPossible: score.maxPossible,
-    pct: score.pct,
+    id: editingId || Date.now(), type: 'staff', branchId: person.branch, staffId: person.id, roleKey: person.role,
+    evaluator: document.getElementById('staffEvaluator').value.trim() || 'Supervisor',
+    visitDate: document.getElementById('staffVisitDate').value || new Date().toISOString().split('T')[0],
+    ratings: { ...staffRatings }, earned: score.earned, maxPossible: score.maxPossible, pct: score.pct,
     notes: document.getElementById('staffNotes').value.trim()
   };
-
-  if (editingId) {
-    const idx = historyData.findIndex(x => x.id === editingId);
-    if (idx !== -1) historyData[idx] = record;
-    editingId = null;
-    document.getElementById('btnCancelStaffEdit').style.display = 'none';
-  } else {
-    historyData.unshift(record);
-  }
-
-  saveAllStorage();
-  staffRatings = {};
-  document.getElementById('staffNotes').value = '';
-  renderStaffRoleCriteria();
-  renderDashboard();
-
-  await syncAllToCloud(true);
+  if (editingId) { const idx = historyData.findIndex(x => x.id === editingId); if (idx !== -1) historyData[idx] = record; editingId = null; document.getElementById('btnCancelStaffEdit').style.display = 'none'; }
+  else { historyData.unshift(record); }
+  saveAllStorage(); staffRatings = {}; document.getElementById('staffNotes').value = '';
+  renderStaffRoleCriteria(); renderDashboard(); await syncAllToCloud(true);
   showToast(lang === 'ar' ? 'تم حفظ ومزامنة تقييم الموظف!' : 'Staff evaluation saved & synced!');
 }
 
@@ -1101,24 +1038,8 @@ function editRecord(id) {
   }
 }
 
-function cancelEdit() {
-  editingId = null;
-  branchRatings = {};
-  staffRatings = {};
-  document.getElementById('btnCancelBranchEdit').style.display = 'none';
-  document.getElementById('btnCancelStaffEdit').style.display = 'none';
-  renderBranchCriteria();
-  renderStaffRoleCriteria();
-}
-
-async function deleteRecord(id) {
-  if (!confirm(lang === 'ar' ? 'هل أنت متأكد من حذف هذا التقييم؟' : 'Delete this evaluation?')) return;
-  historyData = historyData.filter(x => x.id !== id);
-  saveAllStorage();
-  renderHistory();
-  renderDashboard();
-  await syncAllToCloud(true);
-}
+function cancelEdit() { editingId = null; branchRatings = {}; staffRatings = {}; document.getElementById('btnCancelBranchEdit').style.display = 'none'; document.getElementById('btnCancelStaffEdit').style.display = 'none'; renderBranchCriteria(); renderStaffRoleCriteria(); }
+async function deleteRecord(id) { if (!confirm(lang === 'ar' ? 'حذف التقييم؟' : 'Delete evaluation?')) return; historyData = historyData.filter(x => x.id !== id); saveAllStorage(); renderHistory(); renderDashboard(); await syncAllToCloud(true); }
 
 function renderDashboard() {
   const branchEvals = historyData.filter(h => h.type === 'branch');
@@ -1135,9 +1056,7 @@ function renderDashboard() {
 
   const stats = branches.map(b => {
     const evals = branchEvals.filter(h => h.branchId === b.id);
-    const avg = evals.length ? Math.round(evals.reduce((s, e) => s + e.pct, 0) / evals.length) : 0;
-    const latestCrit = evals.length ? evals[0].criticalFailed : false;
-    return { ...b, count: evals.length, avg, latestCrit };
+    return { ...b, count: evals.length, avg: evals.length ? Math.round(evals.reduce((s, e) => s + e.pct, 0) / evals.length) : 0, latestCrit: evals.length ? evals[0].criticalFailed : false };
   }).sort((a, b) => b.avg - a.avg);
 
   document.getElementById('branchRankingCards').innerHTML = stats.map((b, idx) => `
@@ -1151,22 +1070,16 @@ function renderDashboard() {
 
   if (branchBarInstance) branchBarInstance.destroy();
   branchBarInstance = new Chart(document.getElementById('branchBarChart'), {
-    type: 'bar',
-    data: { labels: stats.map(b => b[lang]), datasets: [{ label: '%', data: stats.map(b => b.avg), backgroundColor: stats.map(b => b.latestCrit ? '#dc2626' : '#4338ca'), borderRadius: 8 }] },
+    type: 'bar', data: { labels: stats.map(b => b[lang]), datasets: [{ label: '%', data: stats.map(b => b.avg), backgroundColor: stats.map(b => b.latestCrit ? '#dc2626' : '#4338ca'), borderRadius: 8 }] },
     options: { responsive: true, scales: { y: { min: 0, max: 100 } } }
   });
 
   const allDates = [...new Set(branchEvals.map(h => h.visitDate))].sort();
   const colors = ['#4338ca', '#0ea5e9', '#d97706', '#dc2626'];
-  const datasets = branches.map((b, i) => ({
-    label: b[lang],
-    data: allDates.map(d => { const found = branchEvals.find(h => h.branchId === b.id && h.visitDate === d); return found ? found.pct : null; }),
-    borderColor: colors[i], backgroundColor: colors[i], spanGaps: true, tension: 0.35
-  }));
-
   if (branchChartInstance) branchChartInstance.destroy();
   branchChartInstance = new Chart(document.getElementById('branchTrendChart'), {
-    type: 'line', data: { labels: allDates, datasets }, options: { responsive: true, scales: { y: { min: 0, max: 100 } } }
+    type: 'line', data: { labels: allDates, datasets: branches.map((b, i) => ({ label: b[lang], data: allDates.map(d => { const f = branchEvals.find(h => h.branchId === b.id && h.visitDate === d); return f ? f.pct : null; }), borderColor: colors[i], backgroundColor: colors[i], spanGaps: true, tension: 0.35 })) },
+    options: { responsive: true, scales: { y: { min: 0, max: 100 } } }
   });
 
   document.getElementById('weakestCriteriaBox').innerHTML = branches.map(b => {
@@ -1200,8 +1113,7 @@ function renderStaffChart() {
   const evals = historyData.filter(h => h.type === 'staff' && h.staffId === sid).sort((a, b) => a.visitDate.localeCompare(b.visitDate));
   if (staffChartInstance) staffChartInstance.destroy();
   staffChartInstance = new Chart(document.getElementById('staffTrendChart'), {
-    type: 'line',
-    data: { labels: evals.map(e => e.visitDate), datasets: [{ label: '%', data: evals.map(e => e.pct), borderColor: '#4338ca', backgroundColor: 'rgba(67, 56, 202, 0.14)', fill: true, tension: 0.35 }] },
+    type: 'line', data: { labels: evals.map(e => e.visitDate), datasets: [{ label: '%', data: evals.map(e => e.pct), borderColor: '#4338ca', backgroundColor: 'rgba(67, 56, 202, 0.14)', fill: true, tension: 0.35 }] },
     options: { responsive: true, scales: { y: { min: 0, max: 100 } } }
   });
 }
@@ -1216,19 +1128,13 @@ function renderCapaTable() {
   }).join('');
 }
 
-async function updateCapaStatus(idx, status) {
-  capaList[idx].status = status;
-  saveAllStorage();
-  renderCapaTable();
-  await syncAllToCloud(true);
-}
+async function updateCapaStatus(idx, status) { capaList[idx].status = status; saveAllStorage(); renderCapaTable(); await syncAllToCloud(true); }
 
 function renderHistory() {
   const typeF = document.getElementById('histTypeFilter').value;
   const branchF = document.getElementById('histBranchFilter').value;
   const dFrom = document.getElementById('histDateFrom').value;
   const dTo = document.getElementById('histDateTo').value;
-
   const filtered = historyData.filter(item => {
     if (typeF !== 'all' && item.type !== typeF) return false;
     if (branchF !== 'all' && item.branchId !== branchF) return false;
@@ -1236,13 +1142,8 @@ function renderHistory() {
     if (dTo && item.visitDate > dTo) return false;
     return true;
   });
-
   const listEl = document.getElementById('historyList');
-  if (!filtered.length) {
-    listEl.innerHTML = `<p style="text-align:center; color:var(--muted); padding:24px;">${lang === 'ar' ? 'لا توجد سجلات مطابقة' : 'No matching records'}</p>`;
-    return;
-  }
-
+  if (!filtered.length) { listEl.innerHTML = `<p style="text-align:center; color:var(--muted); padding:24px;">${lang === 'ar' ? 'لا توجد سجلات مطابقة' : 'No matching records'}</p>`; return; }
   listEl.innerHTML = filtered.map(item => {
     const bObj = branches.find(b => b.id === item.branchId);
     const badgeColor = item.criticalFailed ? 'badge-red' : item.pct >= 85 ? 'badge-green' : item.pct >= 65 ? 'badge-yellow' : 'badge-red';
@@ -1267,42 +1168,21 @@ function renderManageTeam() {
 }
 
 async function addEmployee() {
-  const ar = document.getElementById('newEmpAr').value.trim();
-  const en = document.getElementById('newEmpEn').value.trim();
+  const ar = document.getElementById('newEmpAr').value.trim(); const en = document.getElementById('newEmpEn').value.trim();
   if (!ar || !en) return;
   staffList.push({ id: 's_' + Date.now(), branch: document.getElementById('newEmpBranch').value, role: document.getElementById('newEmpRole').value, ar, en });
-  saveAllStorage();
-  document.getElementById('newEmpAr').value = '';
-  document.getElementById('newEmpEn').value = '';
-  renderManageTeam();
-  renderAllDropdowns();
-  await syncAllToCloud(true);
-  showToast(lang === 'ar' ? 'تم إضافة الموظف ومزامنته' : 'Employee added & synced');
+  saveAllStorage(); document.getElementById('newEmpAr').value = ''; document.getElementById('newEmpEn').value = '';
+  renderManageTeam(); renderAllDropdowns(); await syncAllToCloud(true); showToast(lang === 'ar' ? 'تم إضافة الموظف ومزامنته' : 'Employee added & synced');
 }
-
-async function transferStaff(idx, newBranch) {
-  staffList[idx].branch = newBranch;
-  saveAllStorage();
-  renderAllDropdowns();
-  await syncAllToCloud(true);
-  showToast(lang === 'ar' ? 'تم نقل الموظف' : 'Employee transferred');
-}
-
-async function removeStaff(idx) {
-  if (!confirm(lang === 'ar' ? 'حذف الموظف؟' : 'Remove employee?')) return;
-  staffList.splice(idx, 1);
-  saveAllStorage();
-  renderManageTeam();
-  renderAllDropdowns();
-  await syncAllToCloud(true);
-}
+async function transferStaff(idx, newBranch) { staffList[idx].branch = newBranch; saveAllStorage(); renderAllDropdowns(); await syncAllToCloud(true); showToast(lang === 'ar' ? 'تم نقل الموظف' : 'Employee transferred'); }
+async function removeStaff(idx) { if (!confirm(lang === 'ar' ? 'حذف الموظف؟' : 'Remove employee?')) return; staffList.splice(idx, 1); saveAllStorage(); renderManageTeam(); renderAllDropdowns(); await syncAllToCloud(true); }
 
 function exportExcel() {
   if (!historyData.length) return;
   const branchRows = historyData.filter(h => h.type === 'branch').map(h => {
     const bObj = branches.find(b => b.id === h.branchId);
     const row = { Date: h.visitDate, Branch: bObj ? bObj[lang] : h.branchId, Evaluator: h.evaluator, Score_Pct: h.pct + '%', Critical_Fail: h.criticalFailed ? 'YES' : 'NO', Notes: h.notes };
-    branchCriteria.forEach(c => { row[c.en] = h.ratings[c.id] !== undefined ? h.ratings[c.id] : ''; });
+    branchCriteria.forEach(c => { row[`${c.catEn} - ${c.en}`] = h.ratings[c.id] !== undefined ? h.ratings[c.id] : ''; });
     return row;
   });
   const wb = XLSX.utils.book_new();
@@ -1315,55 +1195,40 @@ function saveSyncSettings() {
   localStorage.setItem('wh_notify_emails', document.getElementById('notifyEmails').value.trim());
   showToast(lang === 'ar' ? 'تم حفظ الإعدادات!' : 'Settings saved!');
 }
-
 async function syncAllToCloud(silent = false) {
-  const url = getActiveScriptUrl();
   const lightHistory = historyData.map(h => ({ ...h, photo: '' }));
-  await postToGoogleScript(url, { action: 'full_sync', fullBackup: { historyData: lightHistory, capaList, staffList } });
+  await postToGoogleScript(getActiveScriptUrl(), { action: 'full_sync', fullBackup: { historyData: lightHistory, capaList, staffList } });
   if (!silent) showToast(lang === 'ar' ? 'تم رفع البيانات للسحابة!' : 'Data pushed to Cloud!');
 }
-
 async function pullFromCloud(silent = false) {
   if (!currentUser || !USERS_DB[currentUser]) return;
-  const url = getActiveScriptUrl();
-  const userKey = USERS_DB[currentUser].cloudKey;
   try {
-    const res = await fetch(`${url}?user=${encodeURIComponent(userKey)}&t=${Date.now()}`);
+    const res = await fetch(`${getActiveScriptUrl()}?user=${encodeURIComponent(USERS_DB[currentUser].cloudKey)}&t=${Date.now()}`);
     const data = await res.json();
     if (data && (data.historyData || data.staffList)) {
       if (data.historyData) historyData = data.historyData;
       if (data.capaList) capaList = data.capaList;
       if (data.staffList) staffList = data.staffList;
-      saveAllStorage();
-      renderAll();
+      saveAllStorage(); renderAll();
       if (!silent) showToast(lang === 'ar' ? 'تم تحديث بياناتك من السحابة!' : 'Data synced from Cloud!');
     }
-  } catch (e) {
-    if (!silent) showToast(lang === 'ar' ? 'تعذر الاتصال بالسحابة حالياً' : 'Cloud sync error');
-  }
+  } catch (e) { if (!silent) showToast(lang === 'ar' ? 'تعذر الاتصال بالسحابة حالياً' : 'Cloud sync error'); }
 }
-
-async function syncAndPullNow() {
-  await syncAllToCloud(true);
-  await pullFromCloud(false);
-}
+async function syncAndPullNow() { await syncAllToCloud(true); await pullFromCloud(false); }
 
 function renderAllDropdowns() {
   const curB = document.getElementById('branchSelect').value;
   const curSB = document.getElementById('staffBranchFilter').value;
   const curHB = document.getElementById('histBranchFilter').value;
-
   const opts = branches.map(b => `<option value="${b.id}">${escapeHTML(b[lang])}</option>`).join('');
   document.getElementById('branchSelect').innerHTML = opts;
   document.getElementById('staffBranchFilter').innerHTML = opts;
   document.getElementById('histBranchFilter').innerHTML = `<option value="all">${lang === 'ar' ? 'كل الفروع' : 'All Branches'}</option>` + opts;
-
   if (curB) document.getElementById('branchSelect').value = curB;
   if (curSB) document.getElementById('staffBranchFilter').value = curSB;
   if (curHB) document.getElementById('histBranchFilter').value = curHB;
   populateStaffDropdown();
 }
-
 function populateStaffDropdown() {
   const bId = document.getElementById('staffBranchFilter').value || 'nc7';
   const prevStaff = document.getElementById('staffSelect').value;
@@ -1372,30 +1237,13 @@ function populateStaffDropdown() {
   if (filtered.some(s => s.id === prevStaff)) document.getElementById('staffSelect').value = prevStaff;
   renderStaffRoleCriteria(true);
 }
-
-function renderAll() {
-  applyStaticTranslations();
-  renderAllDropdowns();
-  renderBranchCriteria();
-  renderDashboard();
-  renderHistory();
-  renderCapaTable();
-  renderManageTeam();
-}
+function renderAll() { applyStaticTranslations(); renderAllDropdowns(); renderBranchCriteria(); renderDashboard(); renderHistory(); renderCapaTable(); renderManageTeam(); }
 
 const todayISO = new Date().toISOString().split('T')[0];
 document.getElementById('branchVisitDate').value = todayISO;
 document.getElementById('staffVisitDate').value = todayISO;
-
-if (currentUser && USERS_DB[currentUser]) {
-  document.getElementById('loginOverlay').style.display = 'none';
-  loadUserLocalData();
-  updateUserHeader();
-  renderAll();
-  pullFromCloud(true);
-} else {
-  renderAll();
-}
+if (currentUser && USERS_DB[currentUser]) { document.getElementById('loginOverlay').style.display = 'none'; loadUserLocalData(); updateUserHeader(); renderAll(); pullFromCloud(true); }
+else { renderAll(); }
 </script>
 </body>
 </html>
